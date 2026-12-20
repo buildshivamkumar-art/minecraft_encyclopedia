@@ -1,0 +1,60 @@
+id,type,default_value,category,description
+advance_time,bool,true,world,Whether the day-night cycle and moon phase advance
+advance_weather,bool,true,world,Whether weather changes automatically
+allow_entering_nether_using_portals,bool,true,world,Whether Nether portals can transport entities
+block_drops,bool,true,drops,Whether broken blocks drop items
+block_explosion_drop_decay,bool,true,drops,Whether block explosions destroy some dropped blocks
+command_block_output,bool,true,commands,Whether command blocks notify admins in chat
+command_blocks_work,bool,true,commands,Whether command blocks execute commands
+drowning_damage,bool,true,damage,Whether players take drowning damage
+elytra_movement_check,bool,true,player,Whether server validates player Elytra speed
+ender_pearls_vanish_on_death,bool,true,player,Whether a player thrown ender pearls disappear on death
+entity_drops,bool,true,drops,"Whether non-mob entities (boats, frames) drop items"
+fall_damage,bool,true,damage,Whether players take fall damage
+fire_damage,bool,true,damage,Whether players take fire and lava damage
+fire_spread_radius_around_player,int,128,world,Radius around players where fire spreads (0 disables)
+forgive_dead_players,bool,true,mobs,Whether angered neutral mobs forgive dead players
+freeze_damage,bool,true,damage,Whether players take freezing damage
+global_sound_events,bool,true,world,Whether boss/portal sounds play server-wide
+immediate_respawn,bool,false,player,Whether players respawn without the death screen
+keep_inventory,bool,false,player,Whether players keep items and XP on death
+lava_source_conversion,bool,false,world,Whether two adjacent lava sources form a new source
+limited_crafting,bool,false,player,Whether players can only craft unlocked recipes
+locator_bar,bool,true,player,Whether the player/waypoint locator bar is enabled
+log_admin_commands,bool,true,commands,Whether admin commands are logged to server log
+max_block_modifications,int,32768,commands,"Max blocks modified by /fill, /clone, /fillbiome"
+max_command_forks,int,65536,commands,Max execution forks per command context
+max_command_sequence_length,int,65536,commands,Max command steps run per tick in functions
+max_entity_cramming,int,24,mobs,Max colliding entities in 1 block before suffocating
+max_minecart_speed,int,8,world,Max minecart speed in blocks/sec (experimental/configurable)
+max_snow_accumulation_height,int,1,world,Max snow layers accumulated by snowfall (1-8)
+mob_drops,bool,true,drops,Whether mobs drop items and XP when killed
+mob_explosion_drop_decay,bool,true,drops,Whether mob explosions destroy some dropped blocks
+mob_griefing,bool,true,mobs,Whether mobs can alter blocks or pick up items (incl. villager breeding)
+natural_health_regeneration,bool,true,player,Whether players regenerate health from food/saturation
+player_movement_check,bool,true,player,Whether server validates player walking speed
+players_nether_portal_creative_delay,int,1,player,Ticks Creative players must stand in a Nether portal
+players_nether_portal_default_delay,int,80,player,Ticks Survival players must stand in a Nether portal
+players_sleeping_percentage,int,100,player,Percentage of Overworld players needed to skip night
+projectiles_can_break_blocks,bool,true,world,"Whether projectiles break fragile blocks (chorus, pots)"
+pvp,bool,true,player,Whether players can damage other players
+raids,bool,true,mobs,Whether village raids can occur
+random_tick_speed,int,3,world,Random block ticks per 16x16x16 sub-chunk per game tick
+reduced_debug_info,bool,false,player,Whether F3 debug screen hides coordinates and details
+respawn_radius,int,10,player,Scatter radius around world spawn point
+send_command_feedback,bool,true,commands,Whether commands send chat feedback to sender
+show_advancement_messages,bool,true,chat,Whether advancement announcements appear in chat
+show_death_messages,bool,true,chat,Whether player/pet death messages appear in chat
+spawn_mobs,bool,true,spawning,Master toggle for natural mob spawning
+spawn_monsters,bool,true,spawning,Whether hostile monsters spawn naturally
+spawn_patrols,bool,true,spawning,Whether pillager patrols spawn
+spawn_phantoms,bool,true,spawning,Whether phantoms spawn after 3 days without sleep
+spawn_wandering_traders,bool,true,spawning,Whether wandering traders spawn
+spawn_wardens,bool,true,spawning,Whether sculk shriekers can summon wardens
+spawner_blocks_work,bool,true,spawning,Whether monster spawner blocks spawn mobs
+spectators_generate_chunks,bool,true,world,Whether Spectator players generate new chunks
+spread_vines,bool,true,world,Whether vines spread to adjacent blocks
+tnt_explodes,bool,true,world,Whether ignited TNT detonates
+tnt_explosion_drop_decay,bool,false,drops,Whether TNT explosions destroy some dropped blocks
+universal_anger,bool,false,mobs,Whether angered neutral mobs attack all nearby players
+water_source_conversion,bool,true,world,Whether two adjacent water sources form a new source

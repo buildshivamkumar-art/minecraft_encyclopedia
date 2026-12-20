@@ -1,0 +1,130 @@
+id,tab,parent,frame,hidden,title,description,icon_item,criteria_count
+adventure/adventuring_time,adventure,adventure/sleep_in_bed,challenge,false,Adventuring Time,Discover every biome,diamond_boots,57
+adventure/arbalistic,adventure,adventure/ol_betsy,challenge,true,Arbalistic,Kill five unique mobs with one crossbow shot,crossbow,1
+adventure/avoid_vibration,adventure,adventure/root,task,false,Sneak 100,Sneak near a Sculk Sensor or Warden to prevent it from detecting you,sculk_sensor,1
+adventure/blowback,adventure,adventure/minecraft_trials_edition,challenge,false,Blowback,Kill a Breeze with a deflected Breeze-shot Wind Charge,wind_charge,1
+adventure/brush_armadillo,adventure,adventure/root,task,false,Isn't It Scute?,Get Armadillo Scutes from an Armadillo using a Brush,armadillo_scute,1
+adventure/bullseye,adventure,adventure/shoot_arrow,challenge,false,Bullseye,Hit the bullseye of a Target block from at least 30 meters away,target,1
+adventure/craft_decorated_pot_using_only_sherds,adventure,adventure/salvage_sherd,task,false,Careful Restoration,Make a Decorated Pot out of 4 Pottery Sherds,decorated_pot,1
+adventure/crafters_crafting_crafters,adventure,adventure/root,task,false,Crafters Crafting Crafters,Be near a Crafter when it crafts a Crafter,crafter,1
+adventure/fall_from_world_height,adventure,adventure/root,task,false,Caves & Cliffs,Free fall from the top of the world (build limit) to the bottom of the world and survive,water_bucket,1
+adventure/heart_transplanter,adventure,adventure/root,task,false,Heart Transplanter,Place a Creaking Heart with the correct alignment between two Pale Oak Log blocks,creaking_heart,3
+adventure/hero_of_the_village,adventure,adventure/voluntary_exile,challenge,true,Hero of the Village,Successfully defend a village from a raid,white_banner,1
+adventure/honey_block_slide,adventure,adventure/root,task,false,Sticky Situation,Jump into a Honey Block to break your fall,honey_block,1
+adventure/kill_a_mob,adventure,adventure/root,task,false,Monster Hunter,Kill any hostile monster,iron_sword,42
+adventure/kill_all_mobs,adventure,adventure/kill_a_mob,challenge,false,Monsters Hunted,Kill one of every hostile monster,diamond_sword,42
+adventure/kill_mob_near_sculk_catalyst,adventure,adventure/kill_a_mob,challenge,false,It Spreads,Kill a mob near a Sculk Catalyst,sculk_catalyst,1
+adventure/lighten_up,adventure,adventure/minecraft_trials_edition,task,false,Lighten Up,Scrape a Copper Bulb with an Axe to make it brighter,copper_bulb,1
+adventure/lightning_rod_with_villager_no_fire,adventure,adventure/root,task,false,Surge Protector,Protect a Villager from an undesired shock without starting a fire,lightning_rod,1
+adventure/minecraft_trials_edition,adventure,adventure/root,task,false,Minecraft: Trial(s) Edition,Step foot in a Trial Chamber,chiseled_tuff,1
+adventure/ol_betsy,adventure,adventure/root,task,false,Ol' Betsy,Shoot a Crossbow,crossbow,1
+adventure/overoverkill,adventure,adventure/minecraft_trials_edition,challenge,false,Over-Overkill,Deal 50 hearts of damage in a single hit using the Mace,mace,1
+adventure/play_jukebox_in_meadows,adventure,adventure/sleep_in_bed,task,false,Sound of Music,Make the Meadows come alive with the sound of music from a Jukebox,jukebox,1
+adventure/read_power_of_chiseled_bookshelf,adventure,adventure/root,task,false,The Power of Books,Read the power signal of a Chiseled Bookshelf using a Comparator,chiseled_bookshelf,2
+adventure/revaulting,adventure,adventure/under_lock_and_key,goal,false,Revaulting,Unlock an Ominous Vault with an Ominous Trial Key,ominous_trial_key,1
+adventure/root,adventure,NULL,task,false,Adventure,"Adventure, exploration and combat",buried_treasure_map,2
+adventure/salvage_sherd,adventure,adventure/root,task,false,Respecting the Remnants,Brush a Suspicious block to obtain a Pottery Sherd,brush,7
+adventure/shoot_arrow,adventure,adventure/kill_a_mob,task,false,Take Aim,Shoot something with an Arrow,bow,1
+adventure/sleep_in_bed,adventure,adventure/root,task,false,Sweet Dreams,Sleep in a Bed to change your respawn point,red_bed,1
+adventure/sniper_duel,adventure,adventure/shoot_arrow,challenge,false,Sniper Duel,Kill a Skeleton from at least 50 meters away,arrow,1
+adventure/spear_many_mobs,adventure,adventure/kill_a_mob,goal,false,Mob Kabob,Hit five mobs in the same Charge attack using the Spear,iron_spear,1
+adventure/spyglass_at_dragon,adventure,adventure/spyglass_at_ghast,task,false,Is It a Plane?,Look at the Ender Dragon through a Spyglass,spyglass,1
+adventure/spyglass_at_ghast,adventure,adventure/spyglass_at_parrot,task,false,Is It a Balloon?,Look at a Ghast through a Spyglass,spyglass,1
+adventure/spyglass_at_parrot,adventure,adventure/root,task,false,Is It a Bird?,Look at a Parrot through a Spyglass,spyglass,1
+adventure/summon_iron_golem,adventure,adventure/trade,goal,false,Hired Help,Summon an Iron Golem to help defend a village,carved_pumpkin,1
+adventure/throw_trident,adventure,adventure/kill_a_mob,task,false,A Throwaway Joke,"Throw a Trident at something.
+Note: Throwing away your only weapon is not a good idea.",trident,1
+adventure/totem_of_undying,adventure,adventure/kill_a_mob,goal,false,Postmortal,Use a Totem of Undying to cheat death,totem_of_undying,1
+adventure/trade,adventure,adventure/root,task,false,What a Deal!,Successfully trade with a Villager,emerald,1
+adventure/trade_at_world_height,adventure,adventure/trade,task,false,Star Trader,Trade with a Villager at the build height limit,emerald,1
+adventure/trim_with_all_exclusive_armor_patterns,adventure,adventure/trim_with_any_armor_pattern,challenge,false,Smithing with Style,"Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder",silence_armor_trim_smithing_template,8
+adventure/trim_with_any_armor_pattern,adventure,adventure/root,task,false,Crafting a New Look,Craft trimmed armor at a Smithing Table,dune_armor_trim_smithing_template,18
+adventure/two_birds_one_arrow,adventure,adventure/ol_betsy,challenge,false,"Two Birds, One Arrow",Kill two Phantoms with a piercing Arrow,crossbow,1
+adventure/under_lock_and_key,adventure,adventure/minecraft_trials_edition,task,false,Under Lock and Key,Unlock a Vault with a Trial Key,trial_key,1
+adventure/use_lodestone,adventure,adventure/root,task,false,"Country Lode, Take Me Home",Use a Compass on a Lodestone,lodestone,1
+adventure/very_very_frightening,adventure,adventure/throw_trident,task,false,Very Very Frightening,Strike a Villager with lightning,trident,1
+adventure/voluntary_exile,adventure,adventure/root,task,true,Voluntary Exile,"Kill a raid captain.
+Maybe consider staying away from villages for the time being...",white_banner,1
+adventure/walk_on_powder_snow_with_leather_boots,adventure,adventure/sleep_in_bed,task,false,Light as a Rabbit,Walk on Powder Snow... without sinking in it,leather_boots,1
+adventure/what_goes_around_comes_around,adventure,adventure/kill_a_mob,task,false,What Goes Around Comes Around,Kill a Frostbite using an Ice Ball,ice_ball,1
+adventure/who_needs_rockets,adventure,adventure/minecraft_trials_edition,task,false,Who Needs Rockets?,Use a Wind Charge to launch yourself upward 8 blocks,wind_charge,1
+adventure/whos_the_pillager_now,adventure,adventure/ol_betsy,task,false,Who's the Pillager Now?,Give a Pillager a taste of their own medicine,crossbow,1
+end/dragon_breath,end,end/kill_dragon,goal,false,You Need a Mint,Collect Dragon's Breath in a Glass Bottle,dragon_breath,1
+end/dragon_egg,end,end/kill_dragon,goal,false,The Next Generation,Hold the Dragon Egg,dragon_egg,1
+end/elytra,end,end/find_end_city,goal,false,Sky's the Limit,Find Elytra,elytra,1
+end/enter_end_gateway,end,end/kill_dragon,task,false,Remote Getaway,Escape the island,ender_pearl,1
+end/find_end_city,end,end/enter_end_gateway,task,false,The City at the End of the Game,"Go on in, what could happen?",purpur_block,1
+end/kill_dragon,end,end/root,task,false,Free the End,Good luck,dragon_head,1
+end/levitate,end,end/find_end_city,challenge,false,Great View From Up Here,Levitate up 50 blocks from the attacks of a Shulker,shulker_shell,1
+end/respawn_dragon,end,end/kill_dragon,goal,false,The End... Again...,Respawn the Ender Dragon,end_crystal,1
+end/root,end,NULL,task,false,The End,Or the beginning?,end_stone,1
+husbandry/allay_deliver_cake_to_note_block,husbandry,husbandry/allay_deliver_item_to_player,task,true,Birthday Song,Have an Allay drop a Cake at a Note Block,note_block,1
+husbandry/allay_deliver_item_to_player,husbandry,husbandry/root,task,true,You've Got a Friend in Me,Have an Allay deliver items to you,cookie,1
+husbandry/axolotl_in_a_bucket,husbandry,husbandry/tactical_fishing,task,false,The Cutest Predator,Catch an Axolotl in a Bucket,axolotl_bucket,1
+husbandry/balanced_diet,husbandry,husbandry/plant_seed,challenge,false,A Balanced Diet,"Eat everything that is edible, even if it's not good for you",apple,40
+husbandry/bred_all_animals,husbandry,husbandry/breed_an_animal,challenge,false,Two by Two,Breed all the animals!,golden_carrot,26
+husbandry/breed_an_animal,husbandry,husbandry/root,task,false,The Parrots and the Bats,Breed two animals together,wheat,1
+husbandry/complete_catalogue,husbandry,husbandry/tame_an_animal,challenge,false,A Complete Catalogue,Tame all Cat variants!,cod,11
+husbandry/feed_snifflet,husbandry,husbandry/obtain_sniffer_egg,task,true,Little Sniffs,Feed a Snifflet,torchflower_seeds,1
+husbandry/fishy_business,husbandry,husbandry/root,task,false,Fishy Business,Catch a fish,fishing_rod,4
+husbandry/froglights,husbandry,husbandry/leash_all_frog_variants,challenge,false,With Our Powers Combined!,Have all Froglights in your inventory,verdant_froglight,1
+husbandry/kill_axolotl_target,husbandry,husbandry/axolotl_in_a_bucket,task,false,The Healing Power of Friendship!,Team up with an Axolotl and win a fight,tropical_fish_bucket,1
+husbandry/leash_all_frog_variants,husbandry,husbandry/tadpole_in_a_bucket,task,false,When the Squad Hops into Town,Get each Frog variant on a Lead,lead,3
+husbandry/make_a_sign_glow,husbandry,husbandry/root,task,false,Glow and Behold!,Make the text of any kind of sign glow,glow_ink_sac,1
+husbandry/obtain_netherite_hoe,husbandry,husbandry/plant_seed,challenge,false,Serious Dedication,"Use a Netherite Ingot to upgrade a Hoe, and then reevaluate your life choices",netherite_hoe,1
+husbandry/obtain_sniffer_egg,husbandry,husbandry/root,task,true,Smells Interesting,Obtain a Sniffer Egg,sniffer_egg,1
+husbandry/place_dried_ghast_in_water,husbandry,husbandry/root,task,false,Stay Hydrated!,Place a Dried Ghast block into water,dried_ghast,1
+husbandry/plant_any_sniffer_seed,husbandry,husbandry/feed_snifflet,task,true,Planting the Past,Plant any Sniffer seed,pitcher_pod,2
+husbandry/plant_seed,husbandry,husbandry/root,task,false,A Seedy Place,Plant a seed and watch it grow,wheat,7
+husbandry/remove_wolf_armor,husbandry,husbandry/tame_an_animal,task,false,Shear Brilliance,Remove Wolf Armor from a Wolf using Shears,shears,1
+husbandry/repair_wolf_armor,husbandry,husbandry/tame_an_animal,task,false,Good as New,Fully repair damaged Wolf Armor using Armadillo Scutes,wolf_armor,1
+husbandry/ride_a_boat_with_a_goat,husbandry,husbandry/root,task,false,Whatever Floats Your Goat!,Get in a Boat and float with a Goat,oak_boat,1
+husbandry/root,husbandry,NULL,task,false,Husbandry,The world is full of friends and food,hay_block,1
+husbandry/safely_harvest_honey,husbandry,husbandry/root,task,false,Bee Our Guest,Use a Campfire to collect Honey from a Beehive using a Glass Bottle without aggravating the Bees,honey_bottle,1
+husbandry/silk_touch_nest,husbandry,husbandry/root,task,false,Total Beelocation,"Move a Bee Nest or Beehive, with 3 Bees inside, using Silk Touch",bee_nest,1
+husbandry/tactical_fishing,husbandry,husbandry/fishy_business,task,false,Tactical Fishing,Catch a Fish... without a Fishing Rod!,pufferfish_bucket,4
+husbandry/tadpole_in_a_bucket,husbandry,husbandry/root,task,false,Bukkit Bukkit,Catch a Tadpole in a Bucket,tadpole_bucket,1
+husbandry/tame_an_animal,husbandry,husbandry/root,task,false,Best Friends Forever,Tame an animal,lead,1
+husbandry/uh_oh,husbandry,husbandry/root,task,false,Uh-Oh,Have a Sulfur Cube absorb a TNT block,tnt,2
+husbandry/wax_off,husbandry,husbandry/wax_on,task,false,Wax Off,Scrape Wax off of a Copper block!,stone_axe,1
+husbandry/wax_on,husbandry,husbandry/safely_harvest_honey,task,false,Wax On,Apply Honeycomb to a Copper block!,honeycomb,1
+husbandry/whole_pack,husbandry,husbandry/tame_an_animal,challenge,false,The Whole Pack,Tame one of each Wolf variant,bone,9
+nether/all_effects,nether,nether/all_potions,challenge,true,How Did We Get Here?,Have every effect applied at the same time,bucket,1
+nether/all_potions,nether,nether/brew_potion,challenge,false,A Furious Cocktail,Have every potion effect applied at the same time,milk_bucket,1
+nether/brew_potion,nether,nether/obtain_blaze_rod,task,false,Local Brewery,Brew a Potion,potion,1
+nether/charge_respawn_anchor,nether,nether/obtain_crying_obsidian,task,false,"Not Quite ""Nine"" Lives",Charge a Respawn Anchor to the maximum,respawn_anchor,1
+nether/create_beacon,nether,nether/summon_wither,task,false,Bring Home the Beacon,Construct and place a Beacon,beacon,1
+nether/create_full_beacon,nether,nether/create_beacon,goal,false,Beaconator,Bring a Beacon to full power,beacon,1
+nether/distract_piglin,nether,nether/root,task,false,"Oooh, Shiny!",Distract Piglins with gold,gold_ingot,2
+nether/explore_nether,nether,nether/ride_strider,challenge,false,Hot Tourist Destinations,Explore all Nether biomes,netherite_boots,5
+nether/fast_travel,nether,nether/root,challenge,false,Subspace Bubble,Use the Nether to travel 7 km in the Overworld,map,1
+nether/find_bastion,nether,nether/root,task,false,Those Were the Days,Enter a Bastion Remnant,polished_blackstone_bricks,1
+nether/find_fortress,nether,nether/root,task,false,A Terrible Fortress,Break your way into a Nether Fortress,nether_bricks,1
+nether/get_wither_skull,nether,nether/find_fortress,task,false,Spooky Scary Skeleton,Obtain a Wither Skeleton's skull,wither_skeleton_skull,1
+nether/loot_bastion,nether,nether/find_bastion,task,false,War Pigs,Loot a Chest in a Bastion Remnant,chest,4
+nether/netherite_armor,nether,nether/obtain_ancient_debris,challenge,false,Cover Me in Debris,Get a full suit of Netherite armor,netherite_chestplate,1
+nether/obtain_ancient_debris,nether,nether/root,task,false,Hidden in the Depths,Obtain Ancient Debris,ancient_debris,1
+nether/obtain_blaze_rod,nether,nether/find_fortress,task,false,Into Fire,Relieve a Blaze of its rod,blaze_rod,1
+nether/obtain_crying_obsidian,nether,nether/root,task,false,Who is Cutting Onions?,Obtain Crying Obsidian,crying_obsidian,1
+nether/return_to_sender,nether,nether/root,challenge,false,Return to Sender,Destroy a Ghast with a fireball,fire_charge,1
+nether/ride_strider,nether,nether/root,task,false,This Boat Has Legs,Ride a Strider with a Warped Fungus on a Stick,warped_fungus_on_a_stick,1
+nether/ride_strider_in_overworld_lava,nether,nether/ride_strider,task,false,Feels Like Home,Take a Strider for a loooong ride on a lava lake in the Overworld,warped_fungus_on_a_stick,1
+nether/root,nether,NULL,task,false,Nether,Bring summer clothes,red_nether_bricks,1
+nether/summon_wither,nether,nether/get_wither_skull,task,false,Withering Heights,Summon the Wither,nether_star,1
+nether/uneasy_alliance,nether,nether/return_to_sender,challenge,false,Uneasy Alliance,"Rescue a Ghast from the Nether, bring it safely home to the Overworld... and then kill it",ghast_tear,1
+story/cure_zombie_villager,story,story/enter_the_nether,goal,false,Zombie Doctor,Weaken and then cure a Zombie Villager,golden_apple,1
+story/deflect_arrow,story,story/obtain_armor,task,false,"Not Today, Thank You",Deflect a projectile with a Shield,shield,1
+story/enchant_item,story,story/mine_diamond,task,false,Enchanter,Enchant an item at an Enchanting Table,enchanted_book,1
+story/enter_the_end,story,story/follow_ender_eye,task,false,The End?,Enter the End Portal,end_stone,1
+story/enter_the_nether,story,story/form_obsidian,task,false,We Need to Go Deeper,"Build, light, and enter a Nether Portal",flint_and_steel,1
+story/follow_ender_eye,story,story/enter_the_nether,task,false,Eye Spy,Follow an Eye of Ender,ender_eye,1
+story/form_obsidian,story,story/lava_bucket,task,false,Ice Bucket Challenge,Obtain a block of Obsidian,obsidian,1
+story/iron_tools,story,story/smelt_iron,task,false,Isn't It Iron Pick?,Upgrade your Pickaxe,iron_pickaxe,1
+story/lava_bucket,story,story/smelt_iron,task,false,Hot Stuff,Fill a Bucket with lava,lava_bucket,1
+story/mine_diamond,story,story/iron_tools,task,false,Diamonds!,Acquire diamonds,diamond,1
+story/mine_stone,story,story/root,task,false,Stone Age,Mine Stone with your new Pickaxe,wooden_pickaxe,1
+story/obtain_armor,story,story/smelt_iron,task,false,Suit Up,Protect yourself with a piece of iron armor,iron_chestplate,4
+story/root,story,NULL,task,false,Minecraft,The heart and story of the game,grass_block,1
+story/shiny_gear,story,story/mine_diamond,task,false,Cover Me with Diamonds,Diamond armor saves lives,diamond_chestplate,4
+story/smelt_iron,story,story/upgrade_tools,task,false,Acquire Hardware,Smelt an Iron Ingot,iron_ingot,1
+story/upgrade_tools,story,story/mine_stone,task,false,Getting an Upgrade,Construct a better Pickaxe,stone_pickaxe,1

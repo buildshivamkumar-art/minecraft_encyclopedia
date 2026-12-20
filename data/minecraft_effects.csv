@@ -1,0 +1,42 @@
+id,type,instant,potion_available,beacon_effect,suspicious_stew,removal_milk,effect_summary,primary_sources
+absorption,beneficial,false,false,false,false,true,Adds temporary extra yellow hearts,golden_apple;enchanted_golden_apple;totem_of_undying
+bad_omen,neutral,false,false,false,false,true,Converts into Raid Omen in villages or Trial Omen in trial chambers,ominous_bottle
+blindness,harmful,false,false,false,true,true,Thick dark fog; disables sprinting and critical hits,suspicious_stew;illusioner
+breath_of_the_nautilus,beneficial,false,false,false,false,true,Pauses oxygen depletion while riding a nautilus or zombie nautilus,nautilus;zombie_nautilus
+conduit_power,beneficial,false,false,false,false,true,"Grants underwater vision, haste, and prevents drowning",conduit
+darkness,harmful,false,false,false,false,true,Periodically dims screen vision in pulsing waves,warden;sculk_shrieker
+dolphins_grace,beneficial,false,false,false,false,true,Greatly increases swimming speed near dolphins,dolphin
+fire_resistance,beneficial,false,true,false,true,true,"Grants immunity to fire, lava, and magma block damage",potion;enchanted_golden_apple;totem_of_undying;suspicious_stew
+freezing,harmful,false,true,false,false,true,"Builds freeze ticks, slows movement, and deals frost damage (5x to fire mobs)",potion;frostbite;tipped_arrow
+glowing,neutral,false,false,false,false,true,Outlines the entity visibly through solid blocks,spectral_arrow;bell
+haste,beneficial,false,false,true,false,true,Increases mining and attack speed,beacon
+health_boost,beneficial,false,false,false,false,true,Increases maximum health,command_only
+hero_of_the_village,beneficial,false,false,false,false,true,Gives villager trade discounts and periodic villager gifts,raid_victory
+hunger,harmful,false,false,false,false,true,Increases food exhaustion and depletes hunger faster,rotten_flesh;raw_chicken;pufferfish;husk
+infested,harmful,false,true,false,false,true,10% chance to spawn 1-2 silverfish when damaged,potion;ominous_spawner
+instant_damage,harmful,true,true,false,false,false,Instantly deals magic damage (heals undead mobs),potion;witch
+instant_health,beneficial,true,true,false,false,false,Instantly restores health (damages undead mobs),potion;witch
+invisibility,beneficial,false,true,false,false,true,Renders the entity model invisible (armor and held items remain visible),potion;wandering_trader
+jump_boost,beneficial,false,true,true,true,true,Increases jump height and reduces fall damage,potion;beacon;suspicious_stew
+levitation,harmful,false,false,false,false,true,Causes the entity to float upward uncontrollably,shulker_bullet
+luck,beneficial,false,true,false,false,true,Increases chances of better loot in supported loot tables,potion_creative_or_command
+mining_fatigue,harmful,false,false,false,false,true,Greatly decreases mining and attack speed,elder_guardian
+nausea,harmful,false,false,false,false,true,Warps and wobbles the player viewport,pufferfish;nether_portal
+night_vision,beneficial,false,true,false,true,true,Brightens dark areas and improves underwater visibility,potion;suspicious_stew
+oozing,harmful,false,true,false,false,true,Spawns 2 medium slimes upon death (non-slime entities),potion;ominous_spawner
+poison,harmful,false,true,false,true,true,Deals periodic damage over time down to 1 HP (ineffective on undead),potion;cave_spider;bee;pufferfish;witch;suspicious_stew
+raid_omen,neutral,false,false,false,false,true,Triggers a village raid when its timer expires,bad_omen_in_village
+regeneration,beneficial,false,true,true,true,true,Restores health periodically over time,potion;beacon;golden_apple;totem_of_undying;suspicious_stew;axolotl
+resistance,beneficial,false,true,true,false,true,Reduces incoming damage by 20% per level,beacon;enchanted_golden_apple;potion_turtle_master
+saturation,beneficial,true,false,false,true,false,Instantly restores hunger and saturation,suspicious_stew
+slow_falling,beneficial,false,true,false,false,true,Reduces falling speed and negates fall damage,potion
+slowness,harmful,false,true,false,false,true,Reduces movement speed by 15% per level,potion;stray;witch;potion_turtle_master
+speed,beneficial,false,true,true,false,true,Increases movement speed by 20% per level,potion;beacon;witch
+strength,beneficial,false,true,true,false,true,Increases melee attack damage by +3 per level,potion;beacon
+trial_omen,neutral,false,false,false,false,true,Activates ominous trial spawners and ominous vaults in trial chambers,bad_omen_in_trial_chamber
+unluck,harmful,false,false,false,false,true,Decreases chances of better loot in supported loot tables,command_only
+water_breathing,beneficial,false,true,false,false,true,Prevents drowning and restores underwater air supply,potion;turtle_shell
+weakness,harmful,false,true,false,true,true,Reduces melee attack damage by 4 per level; used to cure zombie villagers,potion;witch;parched;suspicious_stew
+weaving,harmful,false,true,false,false,true,Spawns 2-3 cobwebs on death and speeds up movement through cobwebs,potion;ominous_spawner
+wind_charged,harmful,false,true,false,false,true,Emits a knockback wind burst upon death,potion;ominous_spawner
+wither,harmful,false,false,false,true,true,Deals periodic lethal damage over time and darkens hearts,wither;wither_skeleton;wither_rose;suspicious_stew

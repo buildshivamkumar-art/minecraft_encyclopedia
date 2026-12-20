@@ -1,0 +1,30 @@
+kind,id,display_name,item_id,color_hex,source_structure,duplicate_material
+pattern,bolt,Bolt Armor Trim,bolt_armor_trim_smithing_template,NULL,trial_chambers,copper_block
+pattern,coast,Coast Armor Trim,coast_armor_trim_smithing_template,NULL,shipwreck,cobblestone
+pattern,dune,Dune Armor Trim,dune_armor_trim_smithing_template,NULL,desert_pyramid,sandstone
+pattern,eye,Eye Armor Trim,eye_armor_trim_smithing_template,NULL,stronghold,end_stone
+pattern,flow,Flow Armor Trim,flow_armor_trim_smithing_template,NULL,trial_chambers(ominous),breeze_rod
+pattern,host,Host Armor Trim,host_armor_trim_smithing_template,NULL,trail_ruins,terracotta
+pattern,raiser,Raiser Armor Trim,raiser_armor_trim_smithing_template,NULL,trail_ruins,terracotta
+pattern,rib,Rib Armor Trim,rib_armor_trim_smithing_template,NULL,fortress,netherrack
+pattern,sentry,Sentry Armor Trim,sentry_armor_trim_smithing_template,NULL,pillager_outpost,cobblestone
+pattern,shaper,Shaper Armor Trim,shaper_armor_trim_smithing_template,NULL,trail_ruins,terracotta
+pattern,silence,Silence Armor Trim,silence_armor_trim_smithing_template,NULL,ancient_city,cobbled_deepslate
+pattern,snout,Snout Armor Trim,snout_armor_trim_smithing_template,NULL,bastion_remnant,blackstone
+pattern,spire,Spire Armor Trim,spire_armor_trim_smithing_template,NULL,end_city,purpur_block
+pattern,tide,Tide Armor Trim,tide_armor_trim_smithing_template,NULL,monument(elder_guardian),prismarine
+pattern,vex,Vex Armor Trim,vex_armor_trim_smithing_template,NULL,mansion,cobblestone
+pattern,ward,Ward Armor Trim,ward_armor_trim_smithing_template,NULL,ancient_city,cobbled_deepslate
+pattern,wayfinder,Wayfinder Armor Trim,wayfinder_armor_trim_smithing_template,NULL,trail_ruins,terracotta
+pattern,wild,Wild Armor Trim,wild_armor_trim_smithing_template,NULL,jungle_pyramid,mossy_cobblestone
+material,amethyst,Amethyst Material,amethyst_shard,#9A5CC6,NULL,NULL
+material,copper,Copper Material,copper_ingot,#B4684D,NULL,NULL
+material,diamond,Diamond Material,diamond,#6EECD2,NULL,NULL
+material,emerald,Emerald Material,emerald,#11A036,NULL,NULL
+material,gold,Gold Material,gold_ingot,#DEB12D,NULL,NULL
+material,iron,Iron Material,iron_ingot,#ECECEC,NULL,NULL
+material,lapis,Lapis Material,lapis_lazuli,#416E97,NULL,NULL
+material,netherite,Netherite Material,netherite_ingot,#625859,NULL,NULL
+material,quartz,Quartz Material,quartz,#E3D4C4,NULL,NULL
+material,redstone,Redstone Material,redstone,#971607,NULL,NULL
+material,resin,Resin Material,resin_brick,#FC7812,NULL,NULL

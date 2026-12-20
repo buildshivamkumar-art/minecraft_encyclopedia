@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Minecraft Encyclopedia — Java Edition 26.4 / 26.4.1</title>
+<style>
+  :root {
+    --bg-deep: #141418;
+    --bg-grid: #1c1c22;
+    --panel: #c6c6c6;
+    --panel-dark: #9e9e9e;
+    --panel-hi: #ffffff;
+    --panel-lo: #555555;
+    --slot-bg: #8b8b8b;
+    --slot-lo: #373737;
+    --slot-hi: #ffffff;
+    --text-dark: #202020;
+    --text-muted: #4a4a4a;
+    --text-light: #f0f0f0;
+    --mc-green: #55ff55;
+    --mc-emerald: #17dd62;
+    --mc-gold: #ffaa00;
+    --mc-aqua: #55ffff;
+    --mc-red: #ff5555;
+    --mc-purple-a: #5000ff;
+    --mc-purple-b: #28007f;
+    --font-mc: "Minecraft", "Segoe UI", "Consolas", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      linear-gradient(45deg, #17171d 25%, transparent 25%),
+      linear-gradient(-45deg, #17171d 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #17171d 75%),
+      linear-gradient(-45deg, transparent 75%, #17171d 75%);
+    background-size: 32px 32px;
+    background-position: 0 0, 0 16px, 16px -16px, -16px 0;
+    background-color: var(--bg-deep);
+    color: var(--text-light);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+  }
+
+  img, .px {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* Classic Minecraft Header */
+  header {
+    background: linear-gradient(180deg, #2b2b2b 0%, #1d1d1d 100%);
+    border-bottom: 4px solid #000;
+    box-shadow: inset 0 -3px 0 #3f3f3f;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: 0.5px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #3f3f3f;
+    font-weight: 800;
+  }
+  .brand small {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--mc-green);
+    text-shadow: 1px 1px 0 #1b3a1b;
+    font-weight: 700;
+  }
+  .search-wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 280px;
+    max-width: 440px;
+  }
+  .mc-input, .mc-select {
+    background: #000;
+    color: #fff;
+    border: 2px solid #a0a0a0;
+    box-shadow: inset 2px 2px 0 #333;
+    padding: 7px 10px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+  }
+  .mc-input:focus, .mc-select:focus { border-color: var(--mc-green); }
+  .search-wrap .mc-input { width: 100%; }
+
+  /* Tabs */
+  nav.tabs {
+    background: #232329;
+    border-bottom: 3px solid #000;
+    padding: 6px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .mc-tab {
+    background: #777;
+    color: #fff;
+    border: 2px solid #000;
+    box-shadow: inset 2px 2px 0 #a8a8a8, inset -2px -2px 0 #4a4a4a;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 #333;
+    cursor: pointer;
+    user-select: none;
+  }
+  .mc-tab:hover { background: #8c8c8c; }
+  .mc-tab.active {
+    background: var(--panel);
+    color: #1f1f1f;
+    text-shadow: none;
+    box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #555;
+  }
+
+  /* Classic Gray GUI Panel */
+  main {
+    max-width: 1380px;
+    margin: 18px auto 40px;
+    padding: 0 14px;
+  }
+  .mc-panel {
+    background: var(--panel);
+    color: var(--text-dark);
+    border: 3px solid #000;
+    box-shadow: inset 3px 3px 0 var(--panel-hi), inset -3px -3px 0 var(--panel-lo), 0 8px 24px rgba(0,0,0,0.45);
+    padding: 16px;
+  }
+  .mc-panel h2 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    color: #2f2f2f;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mc-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 2px solid #000;
+    background: #3a3a3a;
+    color: #fff;
+  }
+  .mc-badge.true { background: #267d37; color: #eaffea; }
+  .mc-badge.false { background: #8d3030; color: #ffeaea; }
+  .mc-badge.gold { background: #b87a00; color: #fff8e0; }
+  .mc-badge.aqua { background: #1d7080; color: #e5fbff; }
+  .mc-badge.purple { background: #5a2b82; color: #f6ebff; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .toolbar .count {
+    margin-left: auto;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #3f3f3f;
+  }
+
+  /* Inventory Slot */
+  .slot {
+    width: 44px;
+    height: 44px;
+    background: var(--slot-bg);
+    border-top: 2px solid var(--slot-lo);
+    border-left: 2px solid var(--slot-lo);
+    border-right: 2px solid var(--slot-hi);
+    border-bottom: 2px solid var(--slot-hi);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .slot.lg { width: 56px; height: 56px; }
+  .slot.sm { width: 32px; height: 32px; }
+  .slot:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.28);
+    pointer-events: none;
+  }
+  .slot img {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+  .slot .stack {
+    position: absolute;
+    right: 2px;
+    bottom: 0;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 1.5px 1.5px 0 #000;
+    pointer-events: none;
+    line-height: 1.1;
+  }
+  .slot .tag-dot {
+    position: absolute;
+    left: 2px;
+    top: 1px;
+    font-size: 0.62rem;
+    font-weight: 900;
+    color: #ffea61;
+    text-shadow: 1px 1px 0 #000;
+    pointer-events: none;
+  }
+  .slot .fallback-txt {
+    font-size: 0.56rem;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+    text-align: center;
+    line-height: 1.05;
+    padding: 2px;
+    word-break: break-word;
+  }
+
+  /* 3-Face CSS Isometric Minecraft Cube */
+  .iso-cube {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    transform-style: preserve-3d;
+    transform: rotateX(-30deg) rotateY(45deg);
+    pointer-events: none;
+  }
+  .slot.sm .iso-cube { width: 20px; height: 20px; }
+  .slot.lg .iso-cube { width: 38px; height: 38px; }
+  .iso-cube .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+    backface-visibility: hidden;
+  }
+  .iso-cube .face.top {
+    transform: rotateX(90deg) translateZ(16px);
+    filter: brightness(1.06);
+  }
+  .iso-cube .face.front {
+    transform: translateZ(16px);
+    filter: brightness(0.92);
+  }
+  .iso-cube .face.side {
+    transform: rotateY(90deg) translateZ(16px);
+    filter: brightness(0.74);
+  }
+  .slot.sm .iso-cube .face.top { transform: rotateX(90deg) translateZ(10px); }
+  .slot.sm .iso-cube .face.front { transform: translateZ(10px); }
+  .slot.sm .iso-cube .face.side { transform: rotateY(90deg) translateZ(10px); }
+  .slot.lg .iso-cube .face.top { transform: rotateX(90deg) translateZ(19px); }
+  .slot.lg .iso-cube .face.front { transform: translateZ(19px); }
+  .slot.lg .iso-cube .face.side { transform: rotateY(90deg) translateZ(19px); }
+
+  /* Inventory Item Grid */
+  .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 6px;
+  }
+  .inv-card {
+    background: #b5b5b5;
+    border: 2px solid #000;
+    box-shadow: inset 2px 2px 0 #dcdcdc, inset -2px -2px 0 #707070;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .inv-card:hover { background: #c9d9c9; }
+  .inv-card .info { min-width: 0; flex: 1; }
+  .inv-card .name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .inv-card .sub {
+    font-size: 0.68rem;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  /* Overview Cards */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: #2f2f35;
+    color: #fff;
+    border: 3px solid #000;
+    box-shadow: inset 2px 2px 0 #555, inset -2px -2px 0 #1a1a1d;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stat-card:hover { background: #3b3b44; border-color: var(--mc-green); }
+  .stat-card .num { font-size: 1.35rem; font-weight: 900; color: var(--mc-green); text-shadow: 2px 2px 0 #0f2c0f; }
+  .stat-card .lbl { font-size: 0.8rem; font-weight: 700; color: #ddd; }
+
+  /* Crafting Grid Cards */
+  .recipe-grid-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 10px;
+  }
+  .recipe-card {
+    background: #b8b8b8;
+    border: 2px solid #000;
+    box-shadow: inset 2px 2px 0 #e6e6e6, inset -2px -2px 0 #6f6f6f;
+    padding: 10px;
+  }
+  .recipe-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 6px;
+  }
+  .recipe-card-head .rname {
+    font-weight: 800;
+    font-size: 0.84rem;
+    color: #1c1c1c;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .crafting-ui {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .craft-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    gap: 2px;
+  }
+  .craft-arrow {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #555;
+    text-shadow: 1px 1px 0 #fff;
+    user-select: none;
+  }
+
+  /* Data Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 2px solid #000;
+    background: #d8d8d8;
+  }
+  table.mc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  table.mc-table th {
+    background: #404040;
+    color: #fff;
+    padding: 7px 8px;
+    text-align: left;
+    border-bottom: 2px solid #000;
+    position: sticky;
+    top: 0;
+    white-space: nowrap;
+  }
+  table.mc-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #999;
+    vertical-align: middle;
+    color: #1f1f1f;
+  }
+  table.mc-table tr:hover td { background: #e8f2e8; }
+  .inline-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    vertical-align: middle;
+  }
+  .inline-link {
+    cursor: pointer;
+    text-decoration: underline dotted #555;
+    font-weight: 700;
+  }
+  .inline-link:hover { color: #166b27; }
+
+  /* Pagination */
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .mc-btn {
+    background: #777;
+    color: #fff;
+    border: 2px solid #000;
+    box-shadow: inset 2px 2px 0 #aaa, inset -2px -2px 0 #444;
+    padding: 5px 12px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    text-shadow: 1px 1px 0 #333;
+  }
+  .mc-btn:hover:not(:disabled) { background: #8f8f8f; }
+  .mc-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* Guides Reader */
+  .guides-layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 820px) { .guides-layout { grid-template-columns: 1fr; } }
+  .guide-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 76vh;
+    overflow-y: auto;
+  }
+  .guide-btn {
+    text-align: left;
+    background: #9e9e9e;
+    color: #161616;
+    border: 2px solid #000;
+    box-shadow: inset 2px 2px 0 #cfcfcf, inset -2px -2px 0 #666;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .guide-btn.active { background: #267d37; color: #fff; box-shadow: inset 2px 2px 0 #48ad5b, inset -2px -2px 0 #14491e; }
+  .md-body {
+    background: #f3f0e8;
+    color: #1d1d1d;
+    border: 3px solid #000;
+    box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #bdb7a7;
+    padding: 18px 22px;
+    max-height: 76vh;
+    overflow-y: auto;
+    line-height: 1.55;
+    font-size: 0.9rem;
+  }
+  .md-body h1, .md-body h2, .md-body h3, .md-body h4 { color: #2b2116; margin-top: 1.15em; margin-bottom: 0.4em; border-bottom: 1px solid #d1c7b0; padding-bottom: 3px; }
+  .md-body h1 { margin-top: 0; font-size: 1.4rem; }
+  .md-body code { background: #e1dac8; padding: 1px 4px; border-radius: 2px; font-family: Consolas, monospace; font-size: 0.86em; }
+  .md-body pre { background: #1e1e24; color: #e8e8e8; padding: 10px 12px; overflow-x: auto; border: 2px solid #000; }
+  .md-body pre code { background: transparent; color: inherit; }
+  .md-body table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.84rem; }
+  .md-body th, .md-body td { border: 1px solid #8a806b; padding: 5px 8px; text-align: left; }
+  .md-body th { background: #4a4033; color: #fff; }
+  .md-body blockquote { margin: 8px 0; padding: 6px 12px; border-left: 4px solid #267d37; background: #e7e1d1; }
+
+  /* Authentic Minecraft Purple Tooltip */
+  #mc-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    display: none;
+    background: rgba(16, 0, 16, 0.95);
+    color: #fff;
+    padding: 6px 9px;
+    border: 2px solid var(--mc-purple-a);
+    box-shadow: 0 0 0 2px #100010, inset 0 0 0 1px var(--mc-purple-b);
+    font-size: 0.8rem;
+    max-width: 300px;
+    line-height: 1.35;
+  }
+  #mc-tooltip .tt-title { color: #fff; font-weight: 800; }
+  #mc-tooltip .tt-sub { color: #aaaaaa; font-size: 0.72rem; }
+  #mc-tooltip .tt-tag { color: var(--mc-gold); font-size: 0.72rem; }
+
+  /* Modal Inspector */
+  #modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 80;
+    padding: 16px;
+  }
+  #modal-bg.open { display: flex; }
+  #modal-box {
+    max-width: 720px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+  }
+  .swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #000;
+    vertical-align: middle;
+  }
+  .adv-card {
+    background: #242428;
+    color: #fff;
+    border: 3px solid #000;
+    box-shadow: inset 2px 2px 0 #555, inset -2px -2px 0 #111;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .adv-card.goal { border-color: #d0a835; }
+  .adv-card.challenge { border-color: #b455ff; }
+  .adv-card .atitle { font-weight: 800; font-size: 0.88rem; color: var(--mc-gold); }
+  .adv-card.challenge .atitle { color: #df9eff; }
+  .adv-card .adesc { font-size: 0.78rem; color: #ddd; margin-top: 2px; }
+  .adv-card .ameta { font-size: 0.68rem; color: #9a9a9a; margin-top: 3px; }
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 8px;
+  }
+  .color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #d0d0d0;
+    border: 1px solid #555;
+    padding: 2px 6px;
+    margin: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand" id="brand-home">
+    <div id="brand-icon" class="slot lg" style="cursor:pointer;"></div>
+    <div>
+      <h1>Minecraft Encyclopedia</h1>
+      <small id="ver-badge">Java Edition 26.4 / 26.4.1 • Offline Viewer</small>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input id="global-search" class="mc-input" type="text" placeholder="Search current tab (or press / )..." />
+  </div>
+</header>
+
+<nav class="tabs" id="tab-bar"></nav>
+
+<main id="app-main"></main>
+
+<div id="mc-tooltip"></div>
+
+<div id="modal-bg">
+  <div id="modal-box" class="mc-panel"></div>
+</div>
+
+<script src="data/data.js"></script>
+<script>
+(() => {
+  const DB = window.MC_DB;
+  if (!DB) {
+    document.getElementById('app-main').innerHTML = '<div class="mc-panel"><h2>data/data.js not found</h2><p>Run <code>python build_data_js.py</code> in this folder, then reload <code>index.html</code>.</p></div>';
+    return;
+  }
+
+  const T = DB.tables;
+  const TEX = DB.textures;
+  const EFX_TEX = DB.effect_textures || {};
+  const ITEM_TAGS = (DB.json && DB.json.item_tags) || {};
+  const CMD_BRANCHES = (DB.json && DB.json.command_branches) || {};
+
+  const recipeById = Object.fromEntries(T.recipes.map(r => [r.id, r]));
+  const blockSet = new Set(T.blocks.map(b => b.id));
+  const itemSet = new Set(T.items.map(i => i.id));
+  const foodById = Object.fromEntries(T.foods.map(f => [f.id, f]));
+  const nonCraftByResult = {};
+  for (const r of T.non_crafting_recipes) {
+    (nonCraftByResult[r.result] ||= []).push(r);
+  }
+  const tradesByGives = {};
+  for (const r of T.villager_trades) {
+    (tradesByGives[r.gives] ||= []).push(r);
+  }
+  const dropsByItem = {};
+  for (const e of T.entities) {
+    if (e.primary_drops && e.primary_drops !== 'NULL') {
+      for (const d of e.primary_drops.split(';')) {
+        (dropsByItem[d] ||= []).push(e.id);
+      }
+    }
+  }
+  const brewingByReagent = {};
+  for (const br of T.brewing_recipes) {
+    (brewingByReagent[br.reagent] ||= []).push(br);
+  }
+  const cmdById = Object.fromEntries(T.commands.map(c => [c.id, c]));
+
+  const TABS = [
+    ['overview', 'Overview'],
+    ['blocks', 'Blocks'],
+    ['items', 'Items'],
+    ['recipes', 'Crafting'],
+    ['non_crafting', 'Smelt/Stone/Smith'],
+    ['foods', 'Foods'],
+    ['entities', 'Entities'],
+    ['villagers', 'Villagers'],
+    ['potions', 'Potions'],
+    ['effects', 'Effects'],
+    ['enchantments', 'Enchantments'],
+    ['trims', 'Trims'],
+    ['structures', 'Structures'],
+    ['advancements', 'Advancements'],
+    ['commands', 'Commands'],
+    ['gamerules', 'Gamerules'],
+    ['guides', 'Guides'],
+  ];
+
+  const state = {
+    tab: 'overview',
+    q: '',
+    page: 1,
+    pageSize: 72,
+    filters: {},
+    guideId: DB.guides[0] ? DB.guides[0].id : '',
+  };
+
+  function esc(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function pretty(id) {
+    if (!id || id === 'NULL' || id === '00') return '—';
+    return id.replace(/^#minecraft:/, '#').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  }
+  function badge(val) {
+    if (val === 'true') return '<span class="mc-badge true">true</span>';
+    if (val === 'false') return '<span class="mc-badge false">false</span>';
+    return `<span class="mc-badge">${esc(val)}</span>`;
+  }
+
+  function renderIconHTML(id, sizeClass = '') {
+    if (!id || id === '00' || id === 'NULL') return '';
+    // Tag cycling attribute handled by ticker
+    let actualId = id;
+    let isTag = false;
+    if (id.startsWith('#')) {
+      isTag = true;
+      const list = ITEM_TAGS[id.slice(1)] || [];
+      if (list.length) actualId = list[0];
+      else return `<span class="fallback-txt" style="color:#ffea61">${esc(id.replace('#minecraft:', '#'))}</span>`;
+    }
+    const entry = TEX[actualId];
+    if (entry && entry.cube) {
+      const [t, f, s] = entry.cube;
+      return `<div class="iso-cube" data-tag="${isTag ? esc(id) : ''}">
+        <div class="face top" style="background-image:url('${esc(t)}')"></div>
+        <div class="face front" style="background-image:url('${esc(f)}')"></div>
+        <div class="face side" style="background-image:url('${esc(s)}')"></div>
+      </div>${isTag ? '<span class="tag-dot">#</span>' : ''}`;
+    }
+    if (entry && entry.src) {
+      return `<img src="${esc(entry.src)}" alt="${esc(actualId)}" data-tag="${isTag ? esc(id) : ''}" />${isTag ? '<span class="tag-dot">#</span>' : ''}`;
+    }
+    return `<span class="fallback-txt">${esc(actualId.replace(/_/g, ' ').slice(0, 18))}</span>`;
+  }
+
+  function renderSlot(id, opts = {}) {
+    const cls = ['slot', opts.size || ''].filter(Boolean).join(' ');
+    if (!id || id === '00' || id === 'NULL') return `<div class="${cls}"></div>`;
+    const countHTML = opts.count && Number(opts.count) > 1 ? `<span class="stack">${esc(opts.count)}</span>` : '';
+    const sub = opts.sub || (id.startsWith('#') ? 'Tag — click to expand' : (blockSet.has(id) ? 'Block' : (itemSet.has(id) ? 'Item' : '')));
+    const click = opts.noClick ? '' : `data-open-item="${esc(id)}"`;
+    return `<div class="${cls}" ${click} data-tt-title="${esc(pretty(id))}" data-tt-sub="${esc(id)}" data-tt-tag="${esc(sub)}">${renderIconHTML(id, opts.size)}${countHTML}</div>`;
+  }
+
+  function renderEffectIcon(effId) {
+    const src = EFX_TEX[effId];
+    if (src) return `<img src="${esc(src)}" alt="${esc(effId)}" style="width:24px;height:24px;" />`;
+    return '';
+  }
+
+  // Brand icon
+  document.getElementById('brand-icon').innerHTML = renderIconHTML('crafting_table', 'lg');
+  document.getElementById('brand-home').addEventListener('click', () => setTab('overview'));
+
+  // Tooltip handlers
+  const tt = document.getElementById('mc-tooltip');
+  document.addEventListener('mousemove', e => {
+    const el = e.target.closest('[data-tt-title]');
+    if (!el) { tt.style.display = 'none'; return; }
+    const title = el.getAttribute('data-tt-title');
+    const sub = el.getAttribute('data-tt-sub');
+    const tag = el.getAttribute('data-tt-tag');
+    tt.innerHTML = `<div class="tt-title">${esc(title)}</div>${sub ? `<div class="tt-sub">${esc(sub)}</div>` : ''}${tag ? `<div class="tt-tag">${esc(tag)}</div>` : ''}`;
+    tt.style.display = 'block';
+    const x = Math.min(window.innerWidth - tt.offsetWidth - 14, e.clientX + 14);
+    const y = Math.min(window.innerHeight - tt.offsetHeight - 14, e.clientY + 14);
+    tt.style.left = Math.max(8, x) + 'px';
+    tt.style.top = Math.max(8, y) + 'px';
+  });
+
+  // Item / Tag click modal inspector
+  const modalBg = document.getElementById('modal-bg');
+  const modalBox = document.getElementById('modal-box');
+  modalBg.addEventListener('click', e => { if (e.target === modalBg) closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+      e.preventDefault();
+      document.getElementById('global-search').focus();
+    }
+  });
+  function closeModal() { modalBg.classList.remove('open'); }
+  window._closeModal = closeModal;
+
+  document.addEventListener('click', e => {
+    const itemEl = e.target.closest('[data-open-item]');
+    if (itemEl) {
+      e.stopPropagation();
+      openItemModal(itemEl.getAttribute('data-open-item'));
+    }
+  });
+
+  function openItemModal(id) {
+    if (!id || id === '00' || id === 'NULL') return;
+    if (id.startsWith('#')) {
+      const list = ITEM_TAGS[id.slice(1)] || [];
+      modalBox.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 style="margin:0;">Tag: <code>${esc(id)}</code> <span class="mc-badge gold">${list.length} items</span></h2>
+          <button class="mc-btn" onclick="window._closeModal()">Close</button>
+        </div>
+        <div class="inv-grid">${list.map(x => `
+          <div class="inv-card" data-open-item="${esc(x)}">${renderSlot(x, { size: 'sm', noClick: true })}
+            <div class="info"><div class="name">${esc(pretty(x))}</div><div class="sub">${esc(x)}</div></div>
+          </div>`).join('')}
+        </div>`;
+      modalBg.classList.add('open');
+      return;
+    }
+
+    const isBlock = blockSet.has(id);
+    const isItem = itemSet.has(id);
+    const rec = recipeById[id];
+    const ncs = nonCraftByResult[id] || [];
+    const trades = tradesByGives[id] || [];
+    const food = foodById[id];
+    const drops = dropsByItem[id] || [];
+    const brews = brewingByReagent[id] || [];
+
+    let html = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          ${renderSlot(id, { size: 'lg', noClick: true })}
+          <div>
+            <h2 style="margin:0;">${esc(pretty(id))}</h2>
+            <div style="font-size:0.8rem;color:#444;"><code>minecraft:${esc(id)}</code> ${isBlock ? '<span class="mc-badge aqua">Block</span>' : isItem ? '<span class="mc-badge purple">Item</span>' : ''} ${rec ? '<span class="mc-badge true">Craftable</span>' : ''}</div>
+          </div>
+        </div>
+        <button class="mc-btn" onclick="window._closeModal()">Close</button>
+      </div>`;
+
+    if (rec) {
+      html += `<div class="recipe-card" style="margin-bottom:10px;">
+        <div class="recipe-card-head"><span class="rname">Crafting Recipe (${esc(rec.recipe_type)})</span><span class="mc-badge">Output: ${esc(rec.result_count)}</span></div>
+        <div class="crafting-ui">
+          <div class="craft-3x3">${['1','2','3','4','5','6','7','8','9'].map(k => renderSlot(rec[k])).join('')}</div>
+          <div class="craft-arrow">&#10132;</div>
+          ${renderSlot(id, { size: 'lg', count: rec.result_count, noClick: true })}
+        </div>
+      </div>`;
+    }
+
+    if (food) {
+      html += `<div style="margin-bottom:10px;"><strong>Food:</strong> Nutrition <b>${esc(food.nutrition)}</b> | Saturation <b>${esc(food.saturation)}</b> (ratio ${esc(food.saturation_ratio)}) | Eat time ${esc(food.consume_seconds)}s ${food.effects !== 'NULL' ? '| Effects: ' + esc(food.effects) : ''} ${food.notes !== 'NULL' ? '| ' + esc(food.notes) : ''}</div>`;
+    }
+
+    if (ncs.length) {
+      html += `<h3 style="margin:10px 0 6px;font-size:0.92rem;">Non-Crafting Recipes (${ncs.length})</h3>
+        <div class="table-wrap"><table class="mc-table"><tr><th>Station</th><th>Type</th><th>Input</th><th>Result</th><th>Time / XP</th></tr>
+        ${ncs.slice(0, 12).map(r => `<tr>
+          <td>${esc(pretty(r.station))}</td><td>${esc(r.recipe_type)}</td>
+          <td><span class="inline-item">${renderSlot(r.ingredient.split(';')[0], { size: 'sm' })} <span class="inline-link" data-open-item="${esc(r.ingredient.split(';')[0])}">${esc(r.ingredient.split(';')[0])}</span></span></td>
+          <td>${esc(r.result_count)}× ${esc(r.result)}</td>
+          <td>${r.cooking_time_ticks !== 'NULL' ? esc(r.cooking_time_ticks) + ' gt' : '—'} ${r.experience !== 'NULL' ? '/ ' + esc(r.experience) + ' XP' : ''}</td>
+        </tr>`).join('')}</table></div>`;
+    }
+
+    if (trades.length) {
+      html += `<h3 style="margin:10px 0 6px;font-size:0.92rem;">Villager Trades (${trades.length})</h3>
+        <div class="table-wrap"><table class="mc-table"><tr><th>Job</th><th>Level</th><th>Cost</th><th>Chance</th></tr>
+        ${trades.slice(0, 12).map(t => `<tr>
+          <td><b>${esc(pretty(t.job))}</b></td><td>${esc(t.level)} (${esc(t.level_name)})</td>
+          <td>${esc(t.cost_1_count)}× ${esc(t.cost_1)}${t.cost_2 !== 'NULL' ? ` + ${esc(t.cost_2_count)}× ${esc(t.cost_2)}` : ''}</td>
+          <td>${esc(t.chance_percent)}%</td>
+        </tr>`).join('')}</table></div>`;
+    }
+
+    if (drops.length) {
+      html += `<p style="margin-top:10px;font-size:0.84rem;"><strong>Dropped by entities:</strong> ${drops.map(d => `<span class="mc-badge">${esc(d)}</span>`).join(' ')}</p>`;
+    }
+
+    if (brews.length) {
+      html += `<h3 style="margin:10px 0 6px;font-size:0.92rem;">Brewing Uses (${brews.length})</h3>
+        <div class="table-wrap"><table class="mc-table"><tr><th>Input</th><th>Reagent</th><th>Output</th></tr>
+        ${brews.slice(0, 12).map(b => `<tr>
+          <td><span class="inline-item">${renderSlot(b.input_item, { size: 'sm', noClick: true })} ${esc(b.input_potion)}</span></td>
+          <td>${esc(b.reagent)}</td>
+          <td><span class="inline-item">${renderSlot(b.output_item, { size: 'sm', noClick: true })} <b>${esc(b.output_potion)}</b></span></td>
+        </tr>`).join('')}</table></div>`;
+    }
+
+    modalBox.innerHTML = html;
+    modalBg.classList.add('open');
+  }
+
+  // Animated tag cycling inside crafting slots (like real Minecraft Recipe Book!)
+  let cycleTick = 0;
+  setInterval(() => {
+    cycleTick++;
+    document.querySelectorAll('[data-tag]').forEach(el => {
+      const tag = el.getAttribute('data-tag');
+      if (!tag || !tag.startsWith('#')) return;
+      const list = ITEM_TAGS[tag.slice(1)] || [];
+      if (list.length < 2) return;
+      const pick = list[cycleTick % list.length];
+      const tex = TEX[pick];
+      if (!tex) return;
+      if (el.tagName === 'IMG' && tex.src) {
+        el.src = tex.src;
+      } else if (el.classList.contains('iso-cube') && tex.cube) {
+        const faces = el.querySelectorAll('.face');
+        faces[0].style.backgroundImage = `url('${tex.cube[0]}')`;
+        faces[1].style.backgroundImage = `url('${tex.cube[1]}')`;
+        faces[2].style.backgroundImage = `url('${tex.cube[2]}')`;
+      }
+    });
+  }, 1300);
+
+  // Tab rendering
+  function renderTabs() {
+    const bar = document.getElementById('tab-bar');
+    bar.innerHTML = TABS.map(([id, label]) =>
+      `<button class="mc-tab ${state.tab === id ? 'active' : ''}" data-tab="${id}">${label}</button>`
+    ).join('');
+    bar.querySelectorAll('.mc-tab').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+  }
+
+  function setTab(tab) {
+    state.tab = tab;
+    state.page = 1;
+    state.filters = {};
+    renderTabs();
+    render();
+  }
+
+  const searchInput = document.getElementById('global-search');
+  searchInput.addEventListener('input', () => {
+    state.q = searchInput.value.trim().toLowerCase();
+    state.page = 1;
+    render();
+  });
+
+  function paginate(list, pageSize = state.pageSize) {
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+    const start = (state.page - 1) * pageSize;
+    return { slice: list.slice(start, start + pageSize), totalPages, total: list.length };
+  }
+
+  function pagerHTML(totalPages, total) {
+    if (totalPages <= 1) return '';
+    return `<div class="pager">
+      <button class="mc-btn" data-page="1" ${state.page <= 1 ? 'disabled' : ''}>« First</button>
+      <button class="mc-btn" data-page="${state.page - 1}" ${state.page <= 1 ? 'disabled' : ''}>‹ Prev</button>
+      <span style="font-size:0.84rem;font-weight:700;color:#222;">Page ${state.page} / ${totalPages} (${total} entries)</span>
+      <button class="mc-btn" data-page="${state.page + 1}" ${state.page >= totalPages ? 'disabled' : ''}>Next ›</button>
+      <button class="mc-btn" data-page="${totalPages}" ${state.page >= totalPages ? 'disabled' : ''}>Last »</button>
+    </div>`;
+  }
+
+  function bindPagerAndFilters(main) {
+    main.querySelectorAll('[data-page]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.page = Number(b.dataset.page);
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+    main.querySelectorAll('[data-filter]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        state.filters[sel.dataset.filter] = sel.value;
+        state.page = 1;
+        render();
+      });
+    });
+  }
+
+  function makeSelect(key, label, options) {
+    const cur = state.filters[key] || '';
+    return `<select class="mc-select" data-filter="${key}">
+      <option value="">All ${esc(label)}</option>
+      ${options.map(o => `<option value="${esc(o)}" ${cur === o ? 'selected' : ''}>${esc(pretty(o))}</option>`).join('')}
+    </select>`;
+  }
+
+  function matchQ(row, q) {
+    if (!q) return true;
+    return Object.values(row).some(v => String(v).toLowerCase().includes(q));
+  }
+
+  // Minimal offline Markdown renderer
+  function renderMarkdown(md) {
+    const lines = md.split('\n');
+    let out = [];
+    let inCode = false, inTable = false, inList = false;
+    const inline = txt => esc(txt)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<span>$1</span>');
+
+    const closeAll = () => {
+      if (inTable) { out.push('</table>'); inTable = false; }
+      if (inList) { out.push('</ul>'); inList = false; }
+    };
+
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      if (ln.startsWith('```')) {
+        closeAll();
+        if (!inCode) { out.push('<pre><code>'); inCode = true; }
+        else { out.push('</code></pre>'); inCode = false; }
+        continue;
+      }
+      if (inCode) { out.push(esc(ln) + '\n'); continue; }
+      if (/^\|/.test(ln)) {
+        if (/^\|[\s:|\-]+\|$/.test(ln)) continue;
+        const cells = ln.slice(1, ln.endsWith('|') ? -1 : undefined).split('|').map(c => c.trim());
+        if (!inTable) {
+          if (inList) { out.push('</ul>'); inList = false; }
+          out.push('<table><tr>' + cells.map(c => `<th>${inline(c)}</th>`).join('') + '</tr>');
+          inTable = true;
+        } else {
+          out.push('<tr>' + cells.map(c => `<td>${inline(c)}</td>`).join('') + '</tr>');
+        }
+        continue;
+      } else if (inTable) { out.push('</table>'); inTable = false; }
+
+      if (/^#{1,5}\s/.test(ln)) {
+        closeAll();
+        const lvl = ln.match(/^#+/)[0].length;
+        out.push(`<h${lvl}>${inline(ln.replace(/^#+\s+/, ''))}</h${lvl}>`);
+      } else if (/^---+$/.test(ln.trim())) {
+        closeAll();
+        out.push('<hr/>');
+      } else if (/^>\s/.test(ln)) {
+        closeAll();
+        out.push(`<blockquote>${inline(ln.replace(/^>\s?/, ''))}</blockquote>`);
+      } else if (/^[-*]\s+/.test(ln) || /^\d+\.\s+/.test(ln)) {
+        if (!inList) { out.push('<ul>'); inList = true; }
+        out.push(`<li>${inline(ln.replace(/^([-*]|\d+\.)\s+/, ''))}</li>`);
+      } else if (ln.trim() === '') {
+        closeAll();
+      } else {
+        closeAll();
+        out.push(`<p>${inline(ln)}</p>`);
+      }
+    }
+    closeAll();
+    if (inCode) out.push('</code></pre>');
+    return out.join('\n');
+  }
+
+  // Main renderer
+  function render() {
+    const main = document.getElementById('app-main');
+    const q = state.q;
+    const F = state.filters;
+
+    if (state.tab === 'overview') {
+      const cards = [
+        ['blocks', 'grass_block', T.blocks.length, 'Survival Blocks'],
+        ['items', 'diamond', T.items.length, 'Non-Block Items'],
+        ['recipes', 'crafting_table', T.recipes.length, 'Crafting Recipes'],
+        ['non_crafting', 'furnace', T.non_crafting_recipes.length, 'Smelt / Stone / Smith'],
+        ['foods', 'golden_carrot', T.foods.length, 'Food Items'],
+        ['entities', 'creeper_spawn_egg', T.entities.length, 'Entities & Mobs'],
+        ['villagers', 'emerald', T.villager_trades.length, 'Villager Trades'],
+        ['potions', 'brewing_stand', T.potions.length, 'Potions (' + T.brewing_recipes.length + ' brews)'],
+        ['effects', 'beacon', T.effects.length, 'Status Effects'],
+        ['enchantments', 'enchanted_book', T.enchantments.length, 'Enchantments'],
+        ['trims', 'netherite_upgrade_smithing_template', T.armor_trims.length, 'Armor Trims'],
+        ['structures', 'filled_map', T.structures.length, 'Structures'],
+        ['advancements', 'totem_of_undying', T.advancements.length, 'Advancements'],
+        ['commands', 'paper', T.commands.length, 'Operator Commands'],
+        ['gamerules', 'repeater', T.gamerules.length, 'Gamerules'],
+        ['guides', 'book', DB.guides.length, 'Markdown Guides'],
+      ];
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Welcome to Your Offline Minecraft Encyclopedia <span class="mc-badge true">Java ${esc(DB.meta.version)}</span> <span class="mc-badge gold">${DB.meta.textures.item + DB.meta.textures.block + DB.meta.textures.mob_effect} Local PNGs</span></h2>
+        <p style="margin-top:0;font-size:0.9rem;color:#333;">Click any category card below to browse, filter, or inspect real Minecraft textures, 3×3 crafting grids, mob stats, villager trades, and technical guides. Press <code>/</code> anytime to search.</p>
+        <div class="stat-grid">${cards.map(([tab, icon, num, lbl]) => `
+          <div class="stat-card" data-goto="${tab}">
+            ${renderSlot(icon, { size: 'lg', noClick: true })}
+            <div><div class="num">${num.toLocaleString()}</div><div class="lbl">${esc(lbl)}</div></div>
+          </div>`).join('')}
+        </div>
+        <div style="font-size:0.8rem;color:#3a3a3a;border-top:2px solid #888;padding-top:10px;">
+          <strong>Tip:</strong> Clicking any item or block anywhere opens its full inspector with crafting recipe, smelting/stonecutting recipes, villager trades, food stats, and mob drops. Yellow <code>#</code> tag slots cycle through real matching items just like Minecraft's Recipe Book!
+        </div>
+      </div>`;
+      main.querySelectorAll('[data-goto]').forEach(c => c.addEventListener('click', () => setTab(c.dataset.goto)));
+      return;
+    }
+
+    if (state.tab === 'blocks' || state.tab === 'items') {
+      const src = state.tab === 'blocks' ? T.blocks : T.items;
+      const filtered = src.filter(r => (!F.craft || r.craftable === F.craft) && matchQ(r, q));
+      const { slice, totalPages, total } = paginate(filtered, 84);
+      main.innerHTML = `<div class="mc-panel">
+        <h2>${state.tab === 'blocks' ? 'Survival Blocks' : 'Survival Non-Block Items'}</h2>
+        <div class="toolbar">${makeSelect('craft', 'Craftable', ['true', 'false'])}<span class="count">${total} shown</span></div>
+        <div class="inv-grid">${slice.map(r => `
+          <div class="inv-card" data-open-item="${esc(r.id)}">
+            ${renderSlot(r.id, { noClick: true })}
+            <div class="info"><div class="name">${esc(pretty(r.id))}</div><div class="sub">${badge(r.craftable)}</div></div>
+          </div>`).join('')}
+        </div>
+        ${pagerHTML(totalPages, total)}
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'recipes') {
+      const filtered = T.recipes.filter(r => (!F.type || r.recipe_type === F.type) && matchQ(r, q));
+      const { slice, totalPages, total } = paginate(filtered, 24);
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Crafting Table Recipes (Keypad 1–9 Visual Grid)</h2>
+        <div class="toolbar">${makeSelect('type', 'Types', ['shaped', 'shapeless', 'special'])}<span class="count">${total} shown</span></div>
+        <div class="recipe-grid-wrap">${slice.map(r => `
+          <div class="recipe-card">
+            <div class="recipe-card-head">
+              <span class="rname inline-link" data-open-item="${esc(r.id)}">${esc(pretty(r.id))}</span>
+              <span class="mc-badge ${r.recipe_type === 'shaped' ? 'true' : (r.recipe_type === 'shapeless' ? 'aqua' : 'purple')}">${esc(r.recipe_type)}</span>
+            </div>
+            <div class="crafting-ui">
+              <div class="craft-3x3">${['1','2','3','4','5','6','7','8','9'].map(k => renderSlot(r[k])).join('')}</div>
+              <div class="craft-arrow">&#10132;</div>
+              ${renderSlot(r.id, { size: 'lg', count: r.result_count })}
+            </div>
+          </div>`).join('')}
+        </div>
+        ${pagerHTML(totalPages, total)}
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'non_crafting') {
+      const types = [...new Set(T.non_crafting_recipes.map(r => r.recipe_type))].sort();
+      const filtered = T.non_crafting_recipes.filter(r => (!F.rtype || r.recipe_type === F.rtype) && matchQ(r, q));
+      const { slice, totalPages, total } = paginate(filtered, 60);
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Non-Crafting Recipes (Smelting, Blasting, Smoking, Campfire, Stonecutter, Smithing)</h2>
+        <div class="toolbar">${makeSelect('rtype', 'Recipe Types', types)}<span class="count">${total} shown</span></div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Station</th><th>Type</th><th>Input / Base</th><th>Template</th><th>Addition</th><th>Result</th><th>Time / XP</th></tr>
+          ${slice.map(r => `<tr>
+            <td><span class="inline-item">${renderSlot(r.station, { size: 'sm' })} ${esc(pretty(r.station))}</span></td>
+            <td><span class="mc-badge">${esc(r.recipe_type)}</span></td>
+            <td><span class="inline-item">${renderSlot(r.ingredient.split(';')[0], { size: 'sm' })} <span class="inline-link" data-open-item="${esc(r.ingredient.split(';')[0])}">${esc(r.ingredient.split(';')[0])}</span></span></td>
+            <td>${r.template !== 'NULL' ? `<span class="inline-item">${renderSlot(r.template, { size: 'sm' })} ${esc(r.template)}</span>` : '—'}</td>
+            <td>${r.addition !== 'NULL' ? `<span class="inline-item">${renderSlot(r.addition, { size: 'sm' })} ${esc(r.addition)}</span>` : '—'}</td>
+            <td><span class="inline-item">${r.result !== 'trimmed_armor' ? renderSlot(r.result, { size: 'sm', count: r.result_count }) : ''} <b>${esc(r.result_count)}× ${esc(r.result)}</b>${r.pattern !== 'NULL' ? ` (${esc(r.pattern)})` : ''}</span></td>
+            <td>${r.cooking_time_ticks !== 'NULL' ? esc(r.cooking_time_ticks) + ' gt' : '—'}${r.experience !== 'NULL' ? ' / ' + esc(r.experience) + ' XP' : ''}</td>
+          </tr>`).join('')}
+        </table></div>
+        ${pagerHTML(totalPages, total)}
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'foods') {
+      const filtered = T.foods.filter(r => matchQ(r, q));
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Foods & Saturation (${filtered.length})</h2>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Food</th><th>Nutrition</th><th>Saturation</th><th>Ratio</th><th>Always Eat</th><th>Eat Sec</th><th>Effects / Notes</th></tr>
+          ${filtered.map(r => `<tr>
+            <td><span class="inline-item">${renderSlot(r.id, { size: 'sm' })} <span class="inline-link" data-open-item="${esc(r.id)}">${esc(pretty(r.id))}</span></span></td>
+            <td><b>${esc(r.nutrition)}</b></td><td><b>${esc(r.saturation)}</b></td><td>${esc(r.saturation_ratio)}</td>
+            <td>${badge(r.can_always_eat)}</td><td>${esc(r.consume_seconds)}s</td>
+            <td>${r.effects !== 'NULL' ? esc(r.effects) : '—'}${r.notes !== 'NULL' ? ` <i>(${esc(r.notes)})</i>` : ''}</td>
+          </tr>`).join('')}
+        </table></div>
+      </div>`;
+      return;
+    }
+
+    if (state.tab === 'entities') {
+      const cats = [...new Set(T.entities.map(r => r.category))].sort();
+      const behs = [...new Set(T.entities.map(r => r.behavior))].sort();
+      const filtered = T.entities.filter(r =>
+        (!F.cat || r.category === F.cat) && (!F.beh || r.behavior === F.beh) &&
+        (!F.surv || r.survival_possible === F.surv) && matchQ(r, q));
+      const { slice, totalPages, total } = paginate(filtered, 60);
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Entities & Mobs</h2>
+        <div class="toolbar">
+          ${makeSelect('cat', 'Categories', cats)}
+          ${makeSelect('beh', 'Behavior', behs)}
+          ${makeSelect('surv', 'Survival', ['true', 'false'])}
+          <span class="count">${total} shown</span>
+        </div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Egg</th><th>Entity ID</th><th>Category</th><th>Behavior</th><th>HP</th><th>Dmg</th><th>Armor</th><th>Speed</th><th>Size (W×H)</th><th>XP</th><th>Dimension</th><th>Drops</th></tr>
+          ${slice.map(r => `<tr>
+            <td>${r.spawn_egg !== 'NULL' ? renderSlot(r.spawn_egg, { size: 'sm' }) : '—'}</td>
+            <td><b>${esc(r.id)}</b>${r.boss === 'true' ? ' <span class="mc-badge gold">BOSS</span>' : ''}</td>
+            <td>${esc(r.category)}</td><td>${esc(r.behavior)}</td>
+            <td>${esc(r.health)}</td><td>${esc(r.attack_damage)}</td><td>${esc(r.armor)}</td><td>${esc(r.movement_speed)}</td>
+            <td>${esc(r.width)}×${esc(r.height)}</td><td>${esc(r.xp_drop)}</td><td>${esc(r.dimension)}</td>
+            <td style="font-size:0.74rem;">${r.primary_drops !== 'NULL' ? r.primary_drops.split(';').map(d => `<span class="inline-link" data-open-item="${esc(d)}">${esc(d)}</span>`).join(', ') : '—'}</td>
+          </tr>`).join('')}
+        </table></div>
+        ${pagerHTML(totalPages, total)}
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'villagers') {
+      const jobs = [...new Set(T.villager_trades.map(r => r.job))].sort();
+      const lvls = [...new Set(T.villager_trades.map(r => r.level))].sort();
+      const dirs = [...new Set(T.villager_trades.map(r => r.direction))].sort();
+      const filtered = T.villager_trades.filter(r =>
+        (!F.job || r.job === F.job) && (!F.lvl || r.level === F.lvl) && (!F.dir || r.direction === F.dir) && matchQ(r, q));
+      const { slice, totalPages, total } = paginate(filtered, 60);
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Villager Jobs & Trade Tables</h2>
+        <div class="toolbar">
+          ${makeSelect('job', 'Jobs', jobs)}
+          ${makeSelect('lvl', 'Levels', lvls)}
+          ${makeSelect('dir', 'Direction', dirs)}
+          <span class="count">${total} shown</span>
+        </div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Job & Table</th><th>Level</th><th>Cost</th><th>Gives</th><th>Chance</th><th>Uses / XP</th><th>Biome</th><th>Notes</th></tr>
+          ${slice.map(r => `<tr>
+            <td><span class="inline-item">${r.workstation !== 'NULL' ? renderSlot(r.workstation, { size: 'sm' }) : ''} <b>${esc(pretty(r.job))}</b></span></td>
+            <td>${esc(r.level)} (${esc(r.level_name)})</td>
+            <td><span class="inline-item">${renderSlot(r.cost_1, { size: 'sm', count: r.cost_1_count })} ${esc(r.cost_1_count)}× ${esc(r.cost_1)}${r.cost_2 !== 'NULL' ? ` + ${renderSlot(r.cost_2, { size: 'sm', count: r.cost_2_count })} ${esc(r.cost_2_count)}× ${esc(r.cost_2)}` : ''}</span></td>
+            <td><span class="inline-item">${renderSlot(r.gives, { size: 'sm', count: r.gives_count })} <span class="inline-link" data-open-item="${esc(r.gives)}">${esc(r.gives_count)}× ${esc(r.gives)}</span></span></td>
+            <td><span class="mc-badge ${Number(r.chance_percent) >= 100 ? 'true' : 'aqua'}">${esc(r.chance_percent)}%</span></td>
+            <td>${esc(r.max_uses)} / ${esc(r.villager_xp)} XP</td>
+            <td>${esc(r.biome_requirement)}</td>
+            <td style="font-size:0.72rem;">${esc(r.notes)}</td>
+          </tr>`).join('')}
+        </table></div>
+        ${pagerHTML(totalPages, total)}
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'potions') {
+      const mode = F.pmode || 'potions';
+      const tiers = [...new Set(T.potions.map(r => r.tier))].sort();
+      const inItems = [...new Set(T.brewing_recipes.map(r => r.input_item))].sort();
+      const filteredPot = T.potions.filter(r => (!F.tier || r.tier === F.tier) && matchQ(r, q));
+      const filteredBrew = T.brewing_recipes.filter(r => (!F.bitem || r.input_item === F.bitem) && matchQ(r, q));
+      const { slice: brewSlice, totalPages, total } = paginate(filteredBrew, 60);
+
+      let bodyHTML = '';
+      if (mode === 'brewing') {
+        bodyHTML = `<div class="toolbar">
+          <button class="mc-btn" data-pmode="potions">Potions (${T.potions.length})</button>
+          <button class="mc-btn" style="background:#267d37;" data-pmode="brewing">Brewing Recipes (${T.brewing_recipes.length})</button>
+          ${makeSelect('bitem', 'Input Bottles', inItems)}
+          <span class="count">${total} shown</span>
+        </div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Input Bottle</th><th>+</th><th>Reagent</th><th>&#10132;</th><th>Output Bottle</th><th>Recipe ID</th></tr>
+          ${brewSlice.map(b => `<tr>
+            <td><span class="inline-item">${renderSlot(b.input_item, { size: 'sm', noClick: true })} <b>${esc(b.input_potion)}</b> <span style="font-size:0.7rem;color:#555;">(${esc(b.input_item)})</span></span></td>
+            <td style="font-weight:900;">+</td>
+            <td><span class="inline-item">${renderSlot(b.reagent, { size: 'sm' })} <span class="inline-link" data-open-item="${esc(b.reagent)}">${esc(b.reagent)}</span></span></td>
+            <td style="font-weight:900;">&#10132;</td>
+            <td><span class="inline-item">${renderSlot(b.output_item, { size: 'sm', noClick: true })} <b>${esc(b.output_potion)}</b> <span style="font-size:0.7rem;color:#555;">(${esc(b.output_item)})</span></span></td>
+            <td style="font-size:0.72rem;color:#444;"><code>${esc(b.recipe_id)}</code></td>
+          </tr>`).join('')}
+        </table></div>
+        ${pagerHTML(totalPages, total)}`;
+      } else {
+        bodyHTML = `<div class="toolbar">
+          <button class="mc-btn" style="background:#267d37;" data-pmode="potions">Potions (${T.potions.length})</button>
+          <button class="mc-btn" data-pmode="brewing">Brewing Recipes (${T.brewing_recipes.length})</button>
+          ${makeSelect('tier', 'Tiers', tiers)}
+          <span class="count">${filteredPot.length} potions</span>
+        </div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Potion</th><th>Tier</th><th>Effect</th><th>Amp</th><th>Duration</th><th>Brewable</th><th>Splash / Ling / Arrow</th><th>From</th><th>Reagent</th></tr>
+          ${filteredPot.map(r => `<tr>
+            <td><span class="inline-item">${renderSlot('potion', { size: 'sm', noClick: true })} <b>${esc(r.id)}</b></span></td>
+            <td>${esc(r.tier)}</td>
+            <td><span class="inline-item">${r.effect_id !== 'NULL' ? renderEffectIcon(r.effect_id.split(';')[0]) : ''} ${esc(r.effect_id)}</span></td>
+            <td>${esc(r.amplifier)}</td><td>${esc(r.duration_formatted)} (${esc(r.duration_ticks)})</td>
+            <td>${badge(r.survival_brewable)}</td>
+            <td>${badge(r.splash_available)} ${badge(r.lingering_available)} ${badge(r.tipped_arrow_available)}</td>
+            <td style="font-size:0.74rem;">${esc(r.brew_from_potion)}</td>
+            <td style="font-size:0.74rem;">${r.brew_reagent !== 'NULL' ? r.brew_reagent.split(';').map(rg => `<span class="inline-link" data-open-item="${esc(rg)}">${esc(rg)}</span>`).join(', ') : '—'}</td>
+          </tr>`).join('')}
+        </table></div>`;
+      }
+
+      main.innerHTML = `<div class="mc-panel"><h2>Potions (${T.potions.length}) & Brewing Recipes (${T.brewing_recipes.length})</h2>${bodyHTML}</div>`;
+      main.querySelectorAll('[data-pmode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filters.pmode = btn.dataset.pmode;
+          state.page = 1;
+          render();
+        });
+      });
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'effects') {
+      const filtered = T.effects.filter(r => (!F.type || r.type === F.type) && matchQ(r, q));
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Status Effects (${filtered.length})</h2>
+        <div class="toolbar">${makeSelect('type', 'Types', ['beneficial', 'harmful', 'neutral'])}</div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Icon</th><th>ID</th><th>Type</th><th>Potion</th><th>Beacon</th><th>Stew</th><th>Milk</th><th>Summary</th><th>Sources</th></tr>
+          ${filtered.map(r => `<tr>
+            <td>${renderEffectIcon(r.id)}</td>
+            <td><b>${esc(r.id)}</b></td>
+            <td><span class="mc-badge ${r.type === 'beneficial' ? 'true' : (r.type === 'harmful' ? 'false' : 'gold')}">${esc(r.type)}</span></td>
+            <td>${badge(r.potion_available)}</td><td>${badge(r.beacon_effect)}</td><td>${badge(r.suspicious_stew)}</td><td>${badge(r.removal_milk)}</td>
+            <td>${esc(r.effect_summary)}</td>
+            <td style="font-size:0.74rem;">${esc(r.primary_sources)}</td>
+          </tr>`).join('')}
+        </table></div>
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'enchantments') {
+      const filtered = T.enchantments.filter(r =>
+        (!F.tbl || r.in_enchanting_table === F.tbl) && (!F.tr || r.treasure === F.tr) && matchQ(r, q));
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Enchantments (${filtered.length})</h2>
+        <div class="toolbar">
+          ${makeSelect('tbl', 'In Table', ['true', 'false'])}
+          ${makeSelect('tr', 'Treasure', ['true', 'false'])}
+        </div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>ID</th><th>Max</th><th>Supported Items</th><th>Weight / %</th><th>Cost Formula</th><th>Anvil</th><th>Table / Tr / Curse</th><th>Conflicts</th></tr>
+          ${filtered.map(r => `<tr>
+            <td><b>${esc(r.id)}</b></td>
+            <td><b>${esc(r.max_level)}</b></td>
+            <td><span class="inline-link" data-open-item="${esc(r.supported_items)}"><code>${esc(r.supported_items)}</code></span></td>
+            <td>${esc(r.weight)} (${r.table_chance_percent !== 'NULL' ? esc(r.table_chance_percent) + '%' : '—'})</td>
+            <td style="font-size:0.74rem;">min: ${esc(r.min_cost_base)}+${esc(r.min_cost_per_lvl)}L<br>max: ${esc(r.max_cost_base)}+${esc(r.max_cost_per_lvl)}L</td>
+            <td>${esc(r.anvil_cost)}</td>
+            <td>${badge(r.in_enchanting_table)} ${badge(r.treasure)} ${badge(r.curse)}</td>
+            <td style="font-size:0.72rem;">${esc(r.exclusive_with)}</td>
+          </tr>`).join('')}
+        </table></div>
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'trims') {
+      const pats = T.armor_trims.filter(r => r.kind === 'pattern' && matchQ(r, q));
+      const mats = T.armor_trims.filter(r => r.kind === 'material' && matchQ(r, q));
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Armor Trims — ${pats.length} Patterns & ${mats.length} Materials</h2>
+        <h3 style="margin:6px 0;">Trim Materials</h3>
+        <div style="margin-bottom:14px;">${mats.map(m => `
+          <span class="color-chip"><span class="swatch" style="background:${esc(m.color_hex)}"></span>${renderSlot(m.item_id, { size: 'sm' })} ${esc(m.display_name)} <code>${esc(m.color_hex)}</code></span>`).join('')}
+        </div>
+        <h3 style="margin:6px 0;">Trim Patterns</h3>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Template</th><th>Pattern</th><th>Item ID</th><th>Source Structure</th><th>Duplicate Material</th></tr>
+          ${pats.map(p => `<tr>
+            <td>${renderSlot(p.item_id, { size: 'sm' })}</td>
+            <td><b>${esc(p.display_name)}</b> (<code>${esc(p.id)}</code>)</td>
+            <td><code>${esc(p.item_id)}</code></td>
+            <td>${esc(p.source_structure)}</td>
+            <td><span class="inline-item">${renderSlot(p.duplicate_material, { size: 'sm' })} ${esc(p.duplicate_material)}</span></td>
+          </tr>`).join('')}
+        </table></div>
+      </div>`;
+      return;
+    }
+
+    if (state.tab === 'structures') {
+      const dims = [...new Set(T.structures.map(r => r.dimension))].sort();
+      const filtered = T.structures.filter(r => (!F.dim || r.dimension === F.dim) && (!F.arch || r.has_archaeology === F.arch) && matchQ(r, q));
+      main.innerHTML = `<div class="mc-panel">
+        <h2>World Structures (${filtered.length})</h2>
+        <div class="toolbar">${makeSelect('dim', 'Dimensions', dims)} ${makeSelect('arch', 'Archaeology', ['true', 'false'])}</div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Structure ID</th><th>Dim</th><th>Placement</th><th>Mobs</th><th>Arch</th><th>Key Loot</th><th>Biomes</th></tr>
+          ${filtered.map(r => `<tr>
+            <td><b>${esc(r.id)}</b></td><td>${esc(r.dimension)}</td><td>${esc(r.placement)}</td>
+            <td style="font-size:0.74rem;">${esc(r.signature_mobs)}</td>
+            <td>${badge(r.has_archaeology)}</td>
+            <td style="font-size:0.74rem;">${esc(r.key_loot)}</td>
+            <td style="font-size:0.72rem;">${Number(r.biome_count) > 4 ? `${esc(r.biome_count)} biomes` : esc(r.biomes)}</td>
+          </tr>`).join('')}
+        </table></div>
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'advancements') {
+      const tabs = [...new Set(T.advancements.map(r => r.tab))].sort();
+      const frames = [...new Set(T.advancements.map(r => r.frame))].sort();
+      const filtered = T.advancements.filter(r => (!F.atab || r.tab === F.atab) && (!F.frm || r.frame === F.frm) && matchQ(r, q));
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Player Advancements (${filtered.length})</h2>
+        <div class="toolbar">${makeSelect('atab', 'Tabs', tabs)} ${makeSelect('frm', 'Frames', frames)}</div>
+        <div class="adv-grid">${filtered.map(r => `
+          <div class="adv-card ${esc(r.frame)}">
+            ${renderSlot(r.icon_item, { size: 'lg' })}
+            <div>
+              <div class="atitle">${esc(r.title)}</div>
+              <div class="adesc">${esc(r.description)}</div>
+              <div class="ameta">${esc(r.tab)} • ${esc(r.frame)}${r.hidden === 'true' ? ' • hidden' : ''} • <code>${esc(r.id)}</code></div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'commands') {
+      const lvls = [...new Set(T.commands.map(r => r.permission_level))].sort();
+      const avails = [...new Set(T.commands.map(r => r.availability))].sort();
+      const cats = [...new Set(T.commands.map(r => r.category))].sort();
+      const filtered = T.commands.filter(r =>
+        (!F.lvl || r.permission_level === F.lvl) && (!F.av || r.availability === F.av) && (!F.cat || r.category === F.cat) && matchQ(r, q));
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Operator & Player Commands (${filtered.length})</h2>
+        <div class="toolbar">${makeSelect('lvl', 'Perm Levels', lvls)} ${makeSelect('av', 'Availability', avails)} ${makeSelect('cat', 'Categories', cats)}</div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Command</th><th>Perm</th><th>Availability</th><th>Category</th><th>Syntax</th><th>Description / Branches</th></tr>
+          ${filtered.map(r => {
+            const br = CMD_BRANCHES[r.id];
+            const subs = br && br.subcommands && br.subcommands.length ? br.subcommands.slice(0, 8).join(', ') + (br.subcommands.length > 8 ? ` (+${br.subcommands.length - 8})` : '') : '';
+            return `<tr>
+              <td><span class="inline-link" data-open-cmd="${esc(r.id)}"><b><code>/${esc(r.id)}</code></b></span>${r.alias_of !== 'NULL' ? `<br><span style="font-size:0.7rem;color:#555;">alias → /${esc(r.alias_of)}</span>` : ''}</td>
+              <td><span class="mc-badge ${r.permission_level === '0' ? 'true' : (r.permission_level === '4' ? 'false' : 'gold')}">${esc(r.permission_level)}</span></td>
+              <td>${esc(r.availability)}</td><td>${esc(r.category)}</td>
+              <td><code>${esc(r.syntax_summary)}</code></td>
+              <td>${esc(r.description)}${subs ? `<br><span style="font-size:0.7rem;color:#555;">sub: ${esc(subs)}</span>` : ''}</td>
+            </tr>`;
+          }).join('')}
+        </table></div>
+      </div>`;
+      main.querySelectorAll('[data-open-cmd]').forEach(el => {
+        el.addEventListener('click', () => {
+          const cid = el.dataset.openCmd;
+          const r = cmdById[cid];
+          const br = CMD_BRANCHES[cid] || { subcommands: [], executable: false };
+          modalBox.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h2 style="margin:0;"><code>/${esc(r.id)}</code> <span class="mc-badge gold">Level ${esc(r.permission_level)} (${esc(r.permission_name)})</span></h2>
+              <button class="mc-btn" onclick="window._closeModal()">Close</button>
+            </div>
+            <p style="margin:0 0 8px;">${esc(r.description)}</p>
+            <p style="font-size:0.84rem;"><b>Availability:</b> ${esc(r.availability)} | <b>Category:</b> ${esc(r.category)} | <b>Bare command executable:</b> ${badge(br.executable ? 'true' : 'false')}</p>
+            <p style="font-size:0.84rem;"><b>Syntax summary:</b> <code>${esc(r.syntax_summary)}</code></p>
+            ${r.alias_of !== 'NULL' ? `<p style="font-size:0.84rem;"><b>Alias of:</b> <code>/${esc(r.alias_of)}</code></p>` : ''}
+            ${br.subcommands && br.subcommands.length ? `<h3 style="margin:10px 0 6px;font-size:0.9rem;">All Top-Level Branches (${br.subcommands.length})</h3><div style="display:flex;flex-wrap:wrap;gap:4px;">${br.subcommands.map(s => `<span class="mc-badge aqua">${esc(s)}</span>`).join('')}</div>` : ''}
+            <p style="font-size:0.74rem;color:#555;margin-top:12px;">Full nested Brigadier JSON tree: <code>data/minecraft_commands.json</code></p>`;
+          modalBg.classList.add('open');
+        });
+      });
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'gamerules') {
+      const cats = [...new Set(T.gamerules.map(r => r.category))].sort();
+      const filtered = T.gamerules.filter(r => (!F.cat || r.category === F.cat) && (!F.gt || r.type === F.gt) && matchQ(r, q));
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Gamerules (${filtered.length}) — Java 26.x snake_case</h2>
+        <div class="toolbar">${makeSelect('cat', 'Categories', cats)} ${makeSelect('gt', 'Types', ['bool', 'int'])}</div>
+        <div class="table-wrap"><table class="mc-table">
+          <tr><th>Gamerule ID</th><th>Type</th><th>Default</th><th>Category</th><th>Description</th></tr>
+          ${filtered.map(r => `<tr>
+            <td><code><b>${esc(r.id)}</b></code></td>
+            <td><span class="mc-badge aqua">${esc(r.type)}</span></td>
+            <td>${r.type === 'bool' ? badge(r.default_value) : `<b>${esc(r.default_value)}</b>`}</td>
+            <td>${esc(r.category)}</td><td>${esc(r.description)}</td>
+          </tr>`).join('')}
+        </table></div>
+      </div>`;
+      bindPagerAndFilters(main);
+      return;
+    }
+
+    if (state.tab === 'guides') {
+      const cur = DB.guides.find(g => g.id === state.guideId) || DB.guides[0];
+      main.innerHTML = `<div class="mc-panel">
+        <h2>Encyclopedia Guides & Technical Book (${DB.guides.length} documents)</h2>
+        <div class="guides-layout">
+          <div class="guide-list">${DB.guides.map(g =>
+            `<button class="guide-btn ${cur && g.id === cur.id ? 'active' : ''}" data-guide="${esc(g.id)}">${esc(g.title)}</button>`
+          ).join('')}</div>
+          <div class="md-body">${cur ? renderMarkdown(cur.content) : '<p>No guides found.</p>'}</div>
+        </div>
+      </div>`;
+      main.querySelectorAll('[data-guide]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.guideId = b.dataset.guide;
+          render();
+        });
+      });
+    }
+  }
+
+  renderTabs();
+  render();
+})();
+</script>
+</body>
+</html>

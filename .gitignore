@@ -1,0 +1,25 @@
+# Copyrighted Minecraft textures extracted locally for personal offline viewing.
+# Never commit or redistribute raw Mojang PNG assets!
+assets/
+*.jar
+*_tmp_*.zip
+
+# Generated offline viewer bundle (rebuilt locally via: python build_data_js.py)
+data/data.js
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp

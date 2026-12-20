@@ -1,0 +1,95 @@
+id,alias_of,permission_level,permission_name,availability,category,syntax_summary,description
+advancement,NULL,2,gamemasters,both,gameplay,/advancement grant|revoke,"Grants, revokes, or tests player advancements"
+attribute,NULL,2,gamemasters,both,entity,/attribute <target>,"Queries, sets, or modifies entity attribute values and modifiers"
+ban,NULL,3,admins,dedicated_server,server_admin,/ban <targets>,Adds a player to the server banlist
+ban-ip,NULL,3,admins,dedicated_server,server_admin,/ban-ip <target>,Adds an IP address to the server banlist
+banlist,NULL,3,admins,dedicated_server,server_admin,/banlist [ips|players],Displays the server player or IP banlist
+bossbar,NULL,2,gamemasters,both,ui,/bossbar add|get|list|remove|...(5),"Creates, modifies, lists, or removes custom boss bars"
+clear,NULL,2,gamemasters,both,inventory,/clear [<targets>],Clears items from player inventories
+clone,NULL,2,gamemasters,both,world,/clone <begin>|from,Clones blocks from one region to another
+compute,NULL,2,gamemasters,both,technical,/compute block|default|entity,Evaluates a data-driven number provider in context
+damage,NULL,2,gamemasters,both,entity,/damage <target>,Applies specified damage to a target entity
+data,NULL,2,gamemasters,both,technical,/data get|merge|modify|remove,"Gets, merges, modifies, or removes block/entity/storage NBT data"
+datapack,NULL,2,gamemasters,both,server_admin,/datapack create|disable|enable|list,"Lists, enables, disables, or creates data packs"
+debug,NULL,3,admins,both,technical,/debug function|start|stop,Starts or stops a debug profiling session
+defaultgamemode,NULL,2,gamemasters,both,world,/defaultgamemode <gamemode>,Sets the default game mode for new players
+deop,NULL,3,admins,dedicated_server,server_admin,/deop <targets>,Revokes operator status from a player
+dialog,NULL,2,gamemasters,both,ui,/dialog clear|show,Shows or clears custom UI dialog screens for players
+difficulty,NULL,2,gamemasters,both,world,/difficulty [easy|hard|normal|peaceful],Sets or queries the world difficulty
+effect,NULL,2,gamemasters,both,entity,/effect clear|give,Adds or removes status effects on entities
+enchant,NULL,2,gamemasters,both,inventory,/enchant <targets>,Adds an enchantment to a target entity held item
+execute,NULL,2,gamemasters,both,technical,/execute align|anchored|as|at|...(14),Executes commands conditionally or with modified context
+experience,NULL,2,gamemasters,both,player,/experience add|query|set,"Adds, sets, or queries player experience points or levels"
+fetchprofile,NULL,2,gamemasters,both,technical,/fetchprofile entity|id|name,Fetches a player or entity profile information
+fill,NULL,2,gamemasters,both,world,/fill <from>,Fills a region with a specified block
+fillbiome,NULL,2,gamemasters,both,world,/fillbiome <from>,Changes the biome across a region
+forceload,NULL,2,gamemasters,both,world,/forceload add|query|remove,Forces chunks to stay loaded or queries force-loaded chunks
+function,NULL,2,gamemasters,both,technical,/function <name>,Runs a data pack mcfunction file or tag
+gamemode,NULL,2,gamemasters,both,player,/gamemode <gamemode>,Changes a player game mode
+gamerule,NULL,2,gamemasters,both,world,/gamerule advance_time|advance_weather|allow_entering_nether_using_portals|block_drops|...(118),Sets or queries a game rule value
+give,NULL,2,gamemasters,both,inventory,/give <targets>,Gives items to players
+help,NULL,0,all_players,both,info,/help [<command>],Displays help and syntax for commands
+item,NULL,2,gamemasters,both,inventory,/item fill|modify|override|replace,"Replaces, modifies, or copies items in entity/block slots"
+jfr,NULL,4,owners,both,technical,/jfr start|stop,Starts or stops Java Flight Recorder profiling
+kick,NULL,3,admins,dedicated_server,server_admin,/kick <targets>,Disconnects a player from the server
+kill,NULL,2,gamemasters,both,entity,/kill [<targets>],Kills entities
+list,NULL,0,all_players,both,info,/list [uuids],Lists online players
+locate,NULL,2,gamemasters,both,world,/locate biome|poi|structure,"Finds the nearest structure, biome, or point of interest"
+loot,NULL,2,gamemasters,both,inventory,/loot give|insert|replace|spawn,"Drops, inserts, or gives items from loot tables"
+me,NULL,0,all_players,both,chat,/me <action>,Broadcasts an action message about yourself in chat
+msg,NULL,0,all_players,both,chat,/msg <targets>,Sends a private message to one or more players
+op,NULL,3,admins,dedicated_server,server_admin,/op <targets>,Grants operator status to a player
+pardon,NULL,3,admins,dedicated_server,server_admin,/pardon <targets>,Removes a player from the server banlist
+pardon-ip,NULL,3,admins,dedicated_server,server_admin,/pardon-ip <target>,Removes an IP address from the server banlist
+particle,NULL,2,gamemasters,both,visual,/particle <name>,Spawns particles at a position
+perf,NULL,4,owners,dedicated_server,technical,/perf start|stop,Captures performance metrics for 10 seconds
+place,NULL,2,gamemasters,both,world,/place feature|jigsaw|structure|template,"Places configured features, jigsaw pieces, structures, or templates"
+playsound,NULL,2,gamemasters,both,audio,/playsound <sound>,Plays a sound event to players
+posteffect,NULL,2,gamemasters,both,visual,/posteffect add|clear|list|remove,"Adds, removes, clears, or lists post-processing shaders for players"
+publish,NULL,4,owners,singleplayer,server_admin,/publish [<allowCommands>],Opens a singleplayer world to LAN
+random,NULL,0,all_players,both,technical,/random reset|roll|value,Generates random values or manages random sequences
+recipe,NULL,2,gamemasters,both,inventory,/recipe give|take,Grants or revokes recipe book entries for players
+reload,NULL,2,gamemasters,both,server_admin,/reload,"Reloads loot tables, advancements, and functions from data packs"
+return,NULL,2,gamemasters,both,technical,/return fail|run|<value>,Controls execution flow and return value inside functions
+ride,NULL,2,gamemasters,both,entity,/ride <target>,Mounts or dismounts an entity on another entity
+rotate,NULL,2,gamemasters,both,entity,/rotate <target>,Changes an entity yaw and pitch rotation
+save-all,NULL,4,owners,dedicated_server,server_admin,/save-all [flush],Saves the world state to disk
+save-off,NULL,4,owners,dedicated_server,server_admin,/save-off,Disables automatic server world saving
+save-on,NULL,4,owners,dedicated_server,server_admin,/save-on,Enables automatic server world saving
+say,NULL,2,gamemasters,both,chat,/say <message>,Broadcasts a message to all players
+schedule,NULL,2,gamemasters,both,technical,/schedule clear|function,Schedules or clears delayed function execution
+scoreboard,NULL,2,gamemasters,both,technical,/scoreboard objectives|players,"Manages scoreboard objectives, players, and displays"
+seed,NULL,2,gamemasters,both,info,/seed,Displays the world seed
+setblock,NULL,2,gamemasters,both,world,/setblock <pos>,Changes a single block at given coordinates
+setidletimeout,NULL,3,admins,dedicated_server,server_admin,/setidletimeout <minutes>,Sets the idle kick timeout in minutes
+setworldspawn,NULL,2,gamemasters,both,world,/setworldspawn [<pos>],Sets the world spawn location
+spawnpoint,NULL,2,gamemasters,both,player,/spawnpoint [<targets>],Sets the spawn location for a player
+spectate,NULL,2,gamemasters,both,player,/spectate [<target>],Makes a player in spectator mode view from an entity
+spreadplayers,NULL,2,gamemasters,both,entity,/spreadplayers <center>,Teleports entities to random surface locations within an area
+stop,NULL,4,owners,dedicated_server,server_admin,/stop,Stops the server cleanly
+stopsound,NULL,2,gamemasters,both,audio,/stopsound <targets>,Stops playing sounds for players
+stopwatch,NULL,2,gamemasters,both,technical,/stopwatch create|query|remove|restart,"Creates, queries, restarts, or removes named stopwatches"
+summon,NULL,2,gamemasters,both,entity,/summon <entity>,Summons an entity at a position
+swing,NULL,2,gamemasters,both,entity,/swing [<targets>],Triggers an entity mainhand or offhand swing animation
+tag,NULL,2,gamemasters,both,entity,/tag <targets>,"Adds, removes, or lists scoreboard tags on entities"
+team,NULL,2,gamemasters,both,technical,/team add|empty|join|leave|...(7),"Creates, modifies, lists, or removes scoreboard teams"
+teammsg,NULL,0,all_players,both,chat,/teammsg <message>,Sends a private message to members of your team
+teleport,NULL,2,gamemasters,both,entity,/teleport <destination>|<location>|<targets>,"Teleports entities to coordinates, entities, or rotations"
+tell,msg,0,all_players,both,chat,/tell -> /msg,Alias of /msg; sends a private message
+tellraw,NULL,2,gamemasters,both,chat,/tellraw <targets>,Sends a formatted JSON text message to players
+test,NULL,2,gamemasters,both,technical,/test clearall|clearthat|clearthese|create|...(17),"Runs, creates, clears, or manages GameTest instances"
+tick,NULL,3,admins,both,technical,/tick freeze|query|rate|sprint|...(6),"Controls or queries server tick rate, freeze, step, and sprint"
+time,NULL,2,gamemasters,both,world,/time add|of|pause|query|...(7),Changes or queries world time
+title,NULL,2,gamemasters,both,ui,/title <targets>,"Displays title, subtitle, or actionbar text to players"
+tm,teammsg,0,all_players,both,chat,/tm -> /teammsg,Alias of /teammsg; sends a message to your team
+tp,teleport,2,gamemasters,both,entity,/tp -> /teleport,Alias of /teleport; teleports entities
+transfer,NULL,3,admins,dedicated_server,server_admin,/transfer <hostname>,Transfers a player to another server
+trigger,NULL,0,all_players,both,player,/trigger <objective>,Allows non-op players to modify enabled trigger objectives
+unpublish,NULL,4,owners,singleplayer,server_admin,/unpublish,Closes a LAN-published singleplayer world
+version,NULL,2,gamemasters,both,info,/version,Displays Minecraft server/version details
+w,msg,0,all_players,both,chat,/w -> /msg,Alias of /msg; sends a private message
+waypoint,NULL,2,gamemasters,both,ui,/waypoint list|modify,Lists or modifies locator bar waypoints
+weather,NULL,2,gamemasters,both,world,/weather clear|rain|thunder,"Sets weather to clear, rain, or thunder"
+whitelist,NULL,3,admins,dedicated_server,server_admin,/whitelist add|list|off|on|...(6),Manages the server player whitelist
+worldborder,NULL,2,gamemasters,both,world,/worldborder add|center|damage|get|...(6),"Sets, expands, or queries the world border"
+xp,experience,2,gamemasters,both,player,/xp -> /experience,Alias of /experience; manages player XP

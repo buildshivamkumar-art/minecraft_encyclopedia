@@ -1,0 +1,45 @@
+id,nutrition,saturation,saturation_ratio,can_always_eat,consume_seconds,effects,notes
+apple,4,2.4,0.30,false,1.6,NULL,NULL
+baked_potato,5,6,0.60,false,1.6,NULL,NULL
+beef,3,1.8,0.30,false,1.6,NULL,NULL
+beetroot,1,1.2,0.60,false,1.6,NULL,NULL
+beetroot_soup,6,7.2,0.60,false,1.6,NULL,returns:bowl
+bread,5,6,0.60,false,1.6,NULL,NULL
+carrot,3,3.6,0.60,false,1.6,NULL,NULL
+chicken,2,1.2,0.30,false,1.6,hunger 1 (30s)@30%,NULL
+chorus_fruit,4,2.4,0.30,true,1.6,NULL,random_teleport(diameter=16)
+cod,2,0.4,0.10,false,1.6,NULL,NULL
+cod_bucket,2,0.4,0.10,false,1.6,NULL,NULL
+cooked_beef,8,12.8,0.80,false,1.6,NULL,NULL
+cooked_chicken,6,7.2,0.60,false,1.6,NULL,NULL
+cooked_cod,5,6,0.60,false,1.6,NULL,NULL
+cooked_mutton,6,9.6,0.80,false,1.6,NULL,NULL
+cooked_porkchop,8,12.8,0.80,false,1.6,NULL,NULL
+cooked_rabbit,5,6,0.60,false,1.6,NULL,NULL
+cooked_salmon,6,9.6,0.80,false,1.6,NULL,NULL
+cookie,2,0.4,0.10,false,1.6,NULL,NULL
+dried_kelp,1,0.6,0.30,false,0.8,NULL,NULL
+enchanted_golden_apple,4,9.6,1.20,true,1.6,regeneration 2 (20s);resistance 1 (300s);fire_resistance 1 (300s);absorption 4 (120s),NULL
+glow_berries,2,0.4,0.10,false,1.6,NULL,NULL
+golden_apple,4,9.6,1.20,true,1.6,regeneration 2 (5s);absorption 1 (120s),NULL
+golden_carrot,6,14.4,1.20,false,1.6,NULL,NULL
+honey_bottle,6,1.2,0.10,true,2.0,NULL,removes:poison;returns:glass_bottle
+melon_slice,2,1.2,0.30,false,1.6,NULL,NULL
+mushroom_stew,6,7.2,0.60,false,1.6,NULL,returns:bowl
+mutton,2,1.2,0.30,false,1.6,NULL,NULL
+poisonous_potato,2,1.2,0.30,false,1.6,poison 1 (5s)@60%,NULL
+porkchop,3,1.8,0.30,false,1.6,NULL,NULL
+potato,1,0.6,0.30,false,1.6,NULL,NULL
+pufferfish,1,0.2,0.10,false,1.6,poison 2 (60s);hunger 3 (15s);nausea 1 (15s),NULL
+pufferfish_bucket,1,0.2,0.10,false,1.6,NULL,NULL
+pumpkin_pie,8,4.8,0.30,false,1.6,NULL,NULL
+rabbit,3,1.8,0.30,false,1.6,NULL,NULL
+rabbit_stew,10,12,0.60,false,1.6,NULL,returns:bowl
+rotten_flesh,4,0.8,0.10,false,1.6,hunger 1 (30s)@80%,NULL
+salmon,2,0.4,0.10,false,1.6,NULL,NULL
+salmon_bucket,2,0.4,0.10,false,1.6,NULL,NULL
+spider_eye,2,3.2,0.80,false,1.6,poison 1 (5s),NULL
+suspicious_stew,6,7.2,0.60,true,1.6,NULL,effect_depends_on_flower;returns:bowl
+sweet_berries,2,0.4,0.10,false,1.6,NULL,NULL
+tropical_fish,1,0.2,0.10,false,1.6,NULL,NULL
+tropical_fish_bucket,1,0.2,0.10,false,1.6,NULL,NULL
